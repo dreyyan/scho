@@ -1,0 +1,3 @@
+const UPCOMING_TASKS_LIMIT = 3;
+
+export { UPCOMING_TASKS_LIMIT };
