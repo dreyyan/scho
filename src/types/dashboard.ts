@@ -1,4 +1,4 @@
-import type { TaskResponse } from './task';
+import type { TaskResponse } from '@/types/task';
 
 /**
  * Represents the dashboard's statistics data.
