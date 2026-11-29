@@ -11,7 +11,11 @@ import * as inboxItemApi from '@/lib/api-client/inbox';
 import { logger } from '@/lib/logger';
 import { InboxItemFormData } from '@/types/inbox';
 
-export default function QuickCapture() {
+interface QuickCaptureProps {
+  onCapture?: () => void;
+}
+
+export default function QuickCapture({ onCapture }: QuickCaptureProps) {
   const { openModal, closeModal } = useModal();
   const showErrorModal = useErrorModal();
 
@@ -26,6 +30,7 @@ export default function QuickCapture() {
     try {
       await inboxItemApi.createInboxItem(data);
       setValue('');
+      onCapture?.();
 
       openModal({
         variant: 'success',

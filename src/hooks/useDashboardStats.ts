@@ -10,7 +10,7 @@ import type { DashboardStats } from '@/types/dashboard';
 /**
  * Provides access to the user's dashboard statistics.
  *
- * @returns The user's dashboard statistics, loading and error state, and retry function.
+ * @returns The user's dashboard statistics, loading and error state, retry function, and inbox count updater.
  */
 export default function useDashboardStats() {
   const [stats, setStats] = useState<DashboardStats>({
@@ -54,5 +54,12 @@ export default function useDashboardStats() {
     setReloadKey((prev) => prev + 1);
   };
 
-  return { stats, isLoading, error, retry };
+  /**
+   * Increments the current inbox items count in local state.
+   */
+  const incrementInboxItems = () => {
+    setStats((prev) => ({ ...prev, inboxItems: prev.inboxItems + 1 }));
+  };
+
+  return { stats, isLoading, error, retry, incrementInboxItems };
 }
