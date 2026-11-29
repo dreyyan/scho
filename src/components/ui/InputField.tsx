@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 interface InputFieldProps {
   id: string;
   name: string;
-  label: string;
+  label?: string;
   type: 'text' | 'email' | 'password' | 'date' | 'datetime-local';
   placeholder?: string;
   'aria-describedby'?: string;
