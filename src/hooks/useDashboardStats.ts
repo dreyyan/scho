@@ -1,0 +1,58 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+
+import { logger } from '@/lib/logger';
+import { getErrorMessage } from '@/lib/utils/error';
+import * as dashboardApi from '@/lib/api-client/dashboard';
+import type { DashboardStats } from '@/types/dashboard';
+
+/**
+ * Provides access to the user's dashboard statistics.
+ *
+ * @returns The user's dashboard statistics, loading and error state, and retry function.
+ */
+export default function useDashboardStats() {
+  const [stats, setStats] = useState<DashboardStats>({
+    inboxItems: 0,
+    activeTasks: 0,
+    completedTasks: 0,
+  });
+
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  // Retrieve the user's stats from the backend.
+  useEffect(() => {
+    let ignore = false;
+
+    const fetchStatistics = async () => {
+      try {
+        const fetchedStats = await dashboardApi.getDashboardStats();
+        if (!ignore) setStats(fetchedStats);
+      } catch (err: unknown) {
+        if (!ignore) {
+          logger.error('Failed to retrieve dashboard statistics: ', err);
+          setError(getErrorMessage(err));
+        }
+      } finally {
+        if (!ignore) setIsLoading(false);
+      }
+    };
+
+    fetchStatistics();
+
+    return () => {
+      ignore = true;
+    };
+  }, [reloadKey]);
+
+  const retry = () => {
+    setError(null);
+    setIsLoading(true);
+    setReloadKey((prev) => prev + 1);
+  };
+
+  return { stats, isLoading, error, retry };
+}
