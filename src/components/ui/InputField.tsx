@@ -47,7 +47,7 @@ export default function InputField({
         <span className='text-red-700'>{required && '*'}</span>
       </span>
 
-      <div className='relative'>
+      <div className='relative bg-gray-50'>
         <input
           id={id}
           name={name}
