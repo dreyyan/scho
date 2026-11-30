@@ -15,13 +15,13 @@ export default function TaskProgress({ tasksCompleted, totalTasks }: TaskProgres
   return (
     <div className='space-y-1'>
       <header className='flex items-center gap-x-2'>
-        <LoaderCircle size={24} />
+        <LoaderCircle size={16} />
         <h3 className='text-gray-700 font-bold'>Task Progress</h3>
       </header>
 
       <section
         className='
-        card
+        card p-4
         flex flex-col
         gap-y-1
       '
