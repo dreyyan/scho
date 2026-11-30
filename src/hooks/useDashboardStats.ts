@@ -10,7 +10,7 @@ import type { DashboardStats } from '@/types/dashboard';
 /**
  * Provides access to the user's dashboard statistics.
  *
- * @returns The user's dashboard statistics, loading and error state, retry function, and inbox count updater.
+ * @returns The user's dashboard statistics, loading and error state, retry function, inbox count updater, and task completion update.
  */
 export default function useDashboardStats() {
   const [stats, setStats] = useState<DashboardStats>({
@@ -61,5 +61,20 @@ export default function useDashboardStats() {
     setStats((prev) => ({ ...prev, inboxItems: prev.inboxItems + 1 }));
   };
 
-  return { stats, isLoading, error, retry, incrementInboxItems };
+  /**
+   * Moves one task between the active and completed counts in local state.
+   *
+   * @param isCompleted - The task's new completion state.
+   */
+  const updateTaskCompletion = (isCompleted: boolean) => {
+    const delta = isCompleted ? 1 : -1;
+
+    setStats((prev) => ({
+      ...prev,
+      activeTasks: prev.activeTasks - delta,
+      completedTasks: prev.completedTasks + delta,
+    }));
+  };
+
+  return { stats, isLoading, error, retry, incrementInboxItems, updateTaskCompletion };
 }
