@@ -1,5 +1,6 @@
 import { LoaderCircle } from 'lucide-react';
 import ProgressBar from '../ProgressBar';
+import { getCompletionPercent } from '@/lib/utils/task';
 
 interface TaskProgressProps {
   tasksCompleted: number;
@@ -7,10 +8,7 @@ interface TaskProgressProps {
 }
 
 export default function TaskProgress({ tasksCompleted, totalTasks }: TaskProgressProps) {
-  let percent;
-  if (totalTasks === 0) percent = 0;
-  else percent = Math.round((tasksCompleted / totalTasks) * 100);
-  percent = Math.min(100, Math.max(0, percent));
+  const percent = getCompletionPercent(tasksCompleted, totalTasks);
 
   return (
     <div className='space-y-1'>
