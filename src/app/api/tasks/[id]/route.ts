@@ -93,7 +93,6 @@ export async function DELETE(_request: Request, { params }: { params: Promise<{ 
   }
 
   try {
-    // TODO: Delete InboxItem linked with the task.
     const deleted = await deleteTask(userId, taskId);
 
     if (!deleted) {

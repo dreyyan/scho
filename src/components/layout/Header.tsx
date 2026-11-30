@@ -2,16 +2,13 @@
 
 import React from 'react';
 import Logo from '../ui/Logo';
-import { CircleUserRound, Settings } from 'lucide-react';
+import { Settings } from 'lucide-react';
 import Link from 'next/link';
 import { signOut } from 'next-auth/react';
 import useModal from '@/hooks/useModal';
 
 export default function Header() {
   const { openModal, closeModal } = useModal();
-  const handleProfile = () => {
-    // TODO: Navigate to the user's profile.
-  };
 
   const handleLogout = async () => {
     try {
@@ -43,9 +40,6 @@ export default function Header() {
       </Link>
 
       <div className='flex justify-center items-center space-x-4'>
-        <button onClick={handleProfile}>
-          <CircleUserRound />
-        </button>
         <Link href='/settings'>
           <Settings />
         </Link>
