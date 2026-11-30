@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Plus } from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 import FilterGroup from '@/components/ui/FilterGroup';
 import Pagination from '@/components/ui/Pagination';
@@ -39,6 +40,9 @@ export default function Tasks() {
   } = useTaskView(tasks);
 
   const isSubmittingRef = useRef<boolean>(false);
+
+  const searchParams = useSearchParams();
+  const router = useRouter();
 
   const handleAddTask = async (data: TaskFormData) => {
     if (isSubmittingRef.current) return;
@@ -203,6 +207,15 @@ export default function Tasks() {
       },
     });
   };
+
+  // Open the 'Add task' form when navigated with '?action=add' from the dashboard 'Quick actions'.
+  useEffect(() => {
+    if (searchParams.get('action') === 'add') {
+      openAddTaskForm();
+      router.replace('/tasks');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- openAddTaskForm is recreated every render.
+  }, [searchParams, router]);
 
   return (
     <div className='space-y-1'>
