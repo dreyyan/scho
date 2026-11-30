@@ -14,7 +14,7 @@ export default function TaskProgress({ tasksCompleted, totalTasks }: TaskProgres
 
   return (
     <div className='space-y-1'>
-      <header className='flex items-center gap-x-2'>
+      <header className='card-header'>
         <LoaderCircle size={16} />
         <h3 className='text-gray-700 font-bold'>Task Progress</h3>
       </header>

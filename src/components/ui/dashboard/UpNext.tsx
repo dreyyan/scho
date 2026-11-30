@@ -1,4 +1,4 @@
-import { CheckCircle2, Loader2 } from 'lucide-react';
+import { CheckCircle2, Loader2, CalendarArrowUp } from 'lucide-react';
 
 import Item from '../Item';
 import EmptyState from '../EmptyState';
@@ -77,7 +77,8 @@ export default function UpNext({ onToggle }: UpNextProps) {
 
   return (
     <div className='space-y-1'>
-      <header className='flex justify-between items-center'>
+      <header className='card-header'>
+        <CalendarArrowUp size={20} />
         <h2 className='text-gray-700 font-bold'>Up next</h2>
       </header>
 
