@@ -1,0 +1,52 @@
+import { useEffect, useState } from 'react';
+
+import * as dashboardApi from '@/lib/api-client/dashboard';
+import type { TaskResponse } from '@/types/task';
+import { getErrorMessage } from '@/lib/utils/error';
+import { logger } from '@/lib/logger';
+
+/**
+ * Provides access to upcoming tasks.
+ *
+ * @returns The user's upcoming tasks, loading and error state, and retry function.
+ */
+export default function useUpcomingTasks() {
+  const [upcomingTasks, setUpcomingTasks] = useState<TaskResponse[]>([]);
+
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  // Retrieve the user's upcoming tasks from the backend.
+  useEffect(() => {
+    let ignore = false;
+
+    const fetchUpcomingTasks = async () => {
+      try {
+        const fetchedUpcomingTasks = await dashboardApi.getUpcomingTasks();
+        if (!ignore) setUpcomingTasks(fetchedUpcomingTasks);
+      } catch (err: unknown) {
+        if (!ignore) {
+          logger.error('Failed to retrieve upcoming tasks: ', err);
+          setError(getErrorMessage(err));
+        }
+      } finally {
+        if (!ignore) setIsLoading(false);
+      }
+    };
+
+    fetchUpcomingTasks();
+
+    return () => {
+      ignore = true;
+    };
+  }, [reloadKey]);
+
+  const retry = () => {
+    setError(null);
+    setIsLoading(true);
+    setReloadKey((prev) => prev + 1);
+  };
+
+  return { upcomingTasks, isLoading, error, retry };
+}
