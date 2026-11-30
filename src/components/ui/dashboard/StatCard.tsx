@@ -11,7 +11,7 @@ export default function StatCard({ label, value, icon: Icon }: StatCardProps) {
   return (
     <div className='card p-4 space-y-1'>
       <Icon size={24} strokeWidth={2.5} className='' />
-      <span className='text-4xl font-bold'>{value}</span>
+      <span className='text-metric'>{value}</span>
       <p className='font-medium'>{label}</p>
     </div>
   );

@@ -46,3 +46,7 @@
 .text-caption {
   @apply text-sm text-gray-400;
 }
+
+.text-metric {
+  @apply text-4xl font-bold;
+}
