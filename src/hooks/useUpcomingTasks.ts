@@ -1,14 +1,17 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 
 import * as dashboardApi from '@/lib/api-client/dashboard';
-import type { TaskResponse } from '@/types/task';
+import * as taskApi from '@/lib/api-client/task';
 import { getErrorMessage } from '@/lib/utils/error';
 import { logger } from '@/lib/logger';
+import type { TaskResponse } from '@/types/task';
 
 /**
  * Provides access to upcoming tasks.
  *
- * @returns The user's upcoming tasks, loading and error state, and retry function.
+ * @returns The user's upcoming tasks, loading and error state, retry function, and toggle upcoming task function.
  */
 export default function useUpcomingTasks() {
   const [upcomingTasks, setUpcomingTasks] = useState<TaskResponse[]>([]);
@@ -48,5 +51,38 @@ export default function useUpcomingTasks() {
     setReloadKey((prev) => prev + 1);
   };
 
-  return { upcomingTasks, isLoading, error, retry };
+  /**
+   * Optimistically updates an upcoming task's `isCompleted` in local state, then saves it to the server.
+   *
+   * @param id - The upcoming task's ID.
+   * @param isCompleted - The upcoming task's `isCompleted` field.
+   * @throws If the request fails; the optimistic update is reverted.
+   */
+  const toggleUpcomingTask = async (id: string, isCompleted: boolean) => {
+    const prevUpcomingTask = upcomingTasks.find((task) => task.id === id);
+
+    if (!prevUpcomingTask) return;
+
+    try {
+      // Update the UI immediately (optimistic update).
+      setUpcomingTasks((prevUpcomingTasks) =>
+        prevUpcomingTasks.map((task) => (task.id === id ? { ...task, isCompleted } : task)),
+      );
+
+      await taskApi.editTask(id, { isCompleted });
+    } catch (err: unknown) {
+      // Revert the UI update if the request fails.
+      setUpcomingTasks((prevUpcomingTasks) =>
+        prevUpcomingTasks.map((upcomingTask) =>
+          upcomingTask.id === id
+            ? { ...upcomingTask, isCompleted: prevUpcomingTask.isCompleted }
+            : upcomingTask,
+        ),
+      );
+
+      throw err;
+    }
+  };
+
+  return { upcomingTasks, isLoading, error, retry, toggleUpcomingTask };
 }
