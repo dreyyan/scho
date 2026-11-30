@@ -83,11 +83,9 @@ export default function UpNext({ onToggle }: UpNextProps) {
 
       <section
         className='
+        card
         flex flex-col
         h-auto
-        rounded-lg
-        p-6
-        bg-gray-100 border-2 border-gray-300
       '
       >
         {content}
