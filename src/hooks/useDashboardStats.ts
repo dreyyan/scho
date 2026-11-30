@@ -55,6 +55,11 @@ export default function useDashboardStats() {
   };
 
   /**
+   * Represents the user's total tasks.
+   */
+  const totalTasks = stats.activeTasks + stats.completedTasks;
+
+  /**
    * Increments the current inbox items count in local state.
    */
   const incrementInboxItems = () => {
@@ -76,5 +81,5 @@ export default function useDashboardStats() {
     }));
   };
 
-  return { stats, isLoading, error, retry, incrementInboxItems, updateTaskCompletion };
+  return { stats, isLoading, error, retry, totalTasks, incrementInboxItems, updateTaskCompletion };
 }
