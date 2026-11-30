@@ -6,9 +6,11 @@ import QuickCapture from '@/components/ui/dashboard/QuickCapture';
 import StatCard from '@/components/ui/dashboard/StatCard';
 import useDashboardStats from '@/hooks/useDashboardStats';
 import EmptyState from '@/components/ui/EmptyState';
+import UpNext from '@/components/ui/dashboard/UpNext';
 
 export default function Dashboard() {
-  const { stats, isLoading, error, retry, incrementInboxItems } = useDashboardStats();
+  const { stats, isLoading, error, retry, incrementInboxItems, updateTaskCompletion } =
+    useDashboardStats();
 
   if (isLoading) {
     return (
@@ -41,6 +43,8 @@ export default function Dashboard() {
       </div>
 
       <QuickCapture onCapture={incrementInboxItems} />
+
+      <UpNext onToggle={updateTaskCompletion} />
     </div>
   );
 }
