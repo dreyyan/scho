@@ -26,6 +26,14 @@
   shadow-md;
 }
 
+.card {
+  @apply w-full
+  p-6
+  bg-gray-100
+  border border-gray-300
+  rounded-md;
+}
+
 .separator {
   @apply text-gray-500;
 }
