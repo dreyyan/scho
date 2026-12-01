@@ -1,10 +1,10 @@
 'use client';
 
-import React from 'react';
-import Logo from '../ui/Logo';
-import { Settings } from 'lucide-react';
 import Link from 'next/link';
 import { signOut } from 'next-auth/react';
+import { Settings, LogOut } from 'lucide-react';
+
+import Logo from '../ui/Logo';
 import useModal from '@/hooks/useModal';
 
 export default function Header() {
@@ -31,7 +31,7 @@ export default function Header() {
     <div
       className='
       flex justify-between min-h-16
-      px-10 py-6
+      px-4 sm:px-7 lg:px-7.5 py-6
       bg-gray-50
     '
     >
@@ -40,14 +40,27 @@ export default function Header() {
       </Link>
 
       <div className='flex justify-center items-center space-x-4'>
-        <Link href='/settings'>
-          <Settings />
+        <Link href='/settings' aria-label='Settings' className='flex'>
+          <Settings
+            className='
+            size-5 lg:size-6
+            text-gray-600 hover:text-gray-800
+            transition duration-300 motion-safe:hover:rotate-30
+            '
+          />
         </Link>
         <button
           onClick={handleLogout}
-          className='text-sm text-gray-500 hover:text-gray-600 transition-colors duration-300 cursor-pointer'
+          aria-label='Logout'
+          className='
+            flex items-center gap-x-1.5
+            text-sm lg:text-base font-semibold
+            text-gray-600 hover:text-red-600
+            transition-colors duration-300 cursor-pointer
+          '
         >
-          <span>Logout</span>
+          <LogOut className='size-5 lg:size-6' />
+          <span className='hidden sm:inline'>Logout</span>
         </button>
       </div>
     </div>
