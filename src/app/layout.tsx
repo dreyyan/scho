@@ -1,6 +1,6 @@
+import './globals.css';
 import type { Metadata } from 'next';
 import { Manrope } from 'next/font/google';
-import './globals.css';
 import { ModalProvider } from '@/contexts/ModalContext';
 
 const manrope = Manrope({
