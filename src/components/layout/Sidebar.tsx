@@ -7,6 +7,7 @@ export default function Sidebar() {
   return (
     <div
       className='
+      hidden sm:block
       min-w-50 h-full
       space-y-2
       p-4
