@@ -4,9 +4,10 @@ import { prisma } from '@/lib/prisma';
 import { TASK_SELECT } from '@/lib/selects/task';
 import { TaskFormData, UpdateTaskFormData } from '@/types/task';
 import { Prisma } from '@/generated/prisma/client';
+import { UPCOMING_TASKS_LIMIT } from '@/lib/constants/dashboard';
 
 /**
- * Retrieve the user's tasks from the databsae.
+ * Retrieve the user's tasks from the database.
  *
  * @param userId - The user's ID.
  * @returns The user's tasks.
@@ -17,6 +18,24 @@ export async function listTasks(userId: string) {
       userId,
     },
     select: TASK_SELECT,
+  });
+}
+
+/**
+ * Retrieve the user's upcoming tasks (incomplete tasks, soonest deadline first) from the database.
+ *
+ * @param userId - The user's ID.
+ * @returns The user's upcoming tasks.
+ */
+export async function listUpcomingTasks(userId: string) {
+  return prisma.task.findMany({
+    where: {
+      userId,
+      isCompleted: false,
+    },
+    select: TASK_SELECT,
+    orderBy: [{ deadline: { sort: 'asc', nulls: 'last' } }, { createdAt: 'asc' }],
+    take: UPCOMING_TASKS_LIMIT,
   });
 }
 

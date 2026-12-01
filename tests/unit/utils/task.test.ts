@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TaskResponse, TaskViewOptions } from '@/types/task';
 import { NOW } from '../../fixtures/date';
-import { getVisibleTasks, paginate } from '@/lib/utils/task';
+import { getCompletionPercent, getVisibleTasks, paginate } from '@/lib/utils/task';
 
 const defaultTaskViewOptions: TaskViewOptions = {
   search: '',
@@ -214,5 +214,43 @@ describe('paginate()', () => {
   it('returns only the remaining items on the last, partial page', () => {
     const result = paginate(items, 3, 10);
     expect(result).toEqual([20, 21, 22, 23, 24]);
+  });
+});
+
+describe('getCompletionPercent()', () => {
+  it('returns 0 for no tasks', () => {
+    const tasksCompleted = 0;
+    const totalTasks = 0;
+    const result = getCompletionPercent(tasksCompleted, totalTasks);
+    expect(result).toBe(0);
+  });
+  it('returns a rounded result', () => {
+    let tasksCompleted = 1;
+    let totalTasks = 3;
+    let result = getCompletionPercent(tasksCompleted, totalTasks);
+    expect(result).toBe(33);
+
+    tasksCompleted = 2;
+    totalTasks = 3;
+    result = getCompletionPercent(tasksCompleted, totalTasks);
+    expect(result).toBe(67);
+  });
+  it('returns 100 if all tasks are completed', () => {
+    const tasksCompleted = 4;
+    const totalTasks = 4;
+    const result = getCompletionPercent(tasksCompleted, totalTasks);
+    expect(result).toBe(100);
+  });
+  it('returns a clamped result for lower than the minimum range', () => {
+    const tasksCompleted = -1;
+    const totalTasks = 4;
+    const result = getCompletionPercent(tasksCompleted, totalTasks);
+    expect(result).toBe(0);
+  });
+  it('returns a clamped result for higher than the maximum range', () => {
+    const tasksCompleted = 5;
+    const totalTasks = 4;
+    const result = getCompletionPercent(tasksCompleted, totalTasks);
+    expect(result).toBe(100);
   });
 });

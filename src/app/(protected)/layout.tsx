@@ -25,7 +25,7 @@ export default async function ProtectedLayout({ children }: { children: React.Re
       <main
         className='
         min-w-0
-        px-20 py-14
+        px-12 py-14
       '
       >
         {children}

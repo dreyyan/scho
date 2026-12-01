@@ -85,3 +85,15 @@ export function paginate<T>(items: T[], page: number, perPage: number): T[] {
 
   return items.slice(start, end);
 }
+
+/**
+ * Return the task completion progress (in %).
+ *
+ * @param tasksCompleted - The # of tasks completed.
+ * @param totalTasks - The total # of tasks.
+ * @returns The completion progress.
+ */
+export function getCompletionPercent(tasksCompleted: number, totalTasks: number): number {
+  if (totalTasks === 0) return 0;
+  return Math.min(100, Math.max(0, Math.round((tasksCompleted / totalTasks) * 100)));
+}

@@ -1,0 +1,4 @@
+const UPCOMING_TASKS_LIMIT = 3;
+const DASHBOARD_API_URL = '/api/dashboard';
+
+export { UPCOMING_TASKS_LIMIT, DASHBOARD_API_URL };

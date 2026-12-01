@@ -309,11 +309,9 @@ export default function Inbox() {
 
       <main
         className='
+        card
         flex flex-col
         min-h-109
-        rounded-lg
-        p-6
-        bg-gray-100 border-2 border-gray-300
       '
       >
         <Toolbar

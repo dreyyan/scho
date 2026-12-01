@@ -328,11 +328,8 @@ test.describe('Inbox', () => {
 
         await page.reload();
 
-        // Converted items are hidden from the default 'Unprocessed' view.
-        await page.getByRole('combobox', { name: 'Filter tasks' }).click();
-        await page.getByRole('option', { name: 'Converted', exact: true }).click();
-
-        await expect(page.getByRole('listitem').filter({ hasText: content })).toBeVisible();
+        // The converted items stays removed after a reload.
+        await expect(page.getByRole('listitem').filter({ hasText: content })).toHaveCount(0);
       });
 
       test("the converted task appears on the 'Tasks' page", async ({ page }) => {

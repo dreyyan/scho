@@ -1,21 +1,23 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Plus } from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 import FilterGroup from '@/components/ui/FilterGroup';
 import Pagination from '@/components/ui/Pagination';
 import Toolbar from '@/components/ui/Toolbar';
 import TaskForm from '@/components/form/TaskForm';
+import TaskList from '@/components/tasks/TaskList';
 
 import useModal from '@/hooks/useModal';
+import useErrorModal from '@/hooks/useErrorModal';
 import useTasks from '@/hooks/useTasks';
 import useTaskView from '@/hooks/useTaskView';
 
-import { TaskFormData, UpdateTaskFormData } from '@/types/task';
+import { logger } from '@/lib/logger';
 import { FILTER_OPTIONS, SORT_OPTIONS, STATUS_OPTIONS } from '@/lib/constants/task';
-import TaskList from '@/components/tasks/TaskList';
-import useErrorModal from '@/hooks/useErrorModal';
+import { TaskFormData, UpdateTaskFormData } from '@/types/task';
 
 export default function Tasks() {
   const { openModal, closeModal, updateModal } = useModal();
@@ -38,6 +40,9 @@ export default function Tasks() {
   } = useTaskView(tasks);
 
   const isSubmittingRef = useRef<boolean>(false);
+
+  const searchParams = useSearchParams();
+  const router = useRouter();
 
   const handleAddTask = async (data: TaskFormData) => {
     if (isSubmittingRef.current) return;
@@ -67,7 +72,7 @@ export default function Tasks() {
         },
       });
     } catch (err: unknown) {
-      console.error('Failed to add task: ', err);
+      logger.error('Failed to add task: ', err);
       showErrorModal('Failed to add task', err, () => handleAddTask(data));
     } finally {
       isSubmittingRef.current = false;
@@ -102,7 +107,7 @@ export default function Tasks() {
         },
       });
     } catch (err: unknown) {
-      console.error('Failed to edit task: ', err);
+      logger.error('Failed to edit task: ', err);
       showErrorModal('Failed to edit task', err, () => handleEditTask(id, data));
     } finally {
       isSubmittingRef.current = false;
@@ -113,7 +118,7 @@ export default function Tasks() {
     try {
       await toggleTask(id, checked);
     } catch (err: unknown) {
-      console.error('Failed to update task completion: ', err);
+      logger.error('Failed to update task completion: ', err);
       showErrorModal('Failed to update task completion', err, () => {
         closeModal();
         handleCheckedChange(id, checked);
@@ -203,6 +208,15 @@ export default function Tasks() {
     });
   };
 
+  // Open the 'Add task' form when navigated with '?action=add' from the dashboard 'Quick actions'.
+  useEffect(() => {
+    if (searchParams.get('action') === 'add') {
+      openAddTaskForm();
+      router.replace('/tasks');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- openAddTaskForm is recreated every render.
+  }, [searchParams, router]);
+
   return (
     <div className='space-y-1'>
       <header className='flex justify-between items-center'>
@@ -212,11 +226,9 @@ export default function Tasks() {
 
       <main
         className='
+        card
         flex flex-col
         min-h-109
-        rounded-lg
-        p-6
-        bg-gray-100 border-2 border-gray-300
       '
       >
         <Toolbar

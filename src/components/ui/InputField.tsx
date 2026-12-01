@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 interface InputFieldProps {
   id: string;
   name: string;
-  label: string;
+  label?: string;
   type: 'text' | 'email' | 'password' | 'date' | 'datetime-local';
   placeholder?: string;
   'aria-describedby'?: string;
@@ -47,7 +47,7 @@ export default function InputField({
         <span className='text-red-700'>{required && '*'}</span>
       </span>
 
-      <div className='relative'>
+      <div className='relative bg-gray-50'>
         <input
           id={id}
           name={name}

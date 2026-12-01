@@ -117,12 +117,10 @@ export default function Settings() {
 
       <main
         className='
+        card
         flex flex-col
         min-h-109
         gap-y-4
-        rounded-lg
-        p-6
-        bg-gray-100 border-2 border-gray-300
       '
       >
         <AccountInformationForm
