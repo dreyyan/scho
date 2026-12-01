@@ -9,9 +9,11 @@ interface StatCardProps {
 
 export default function StatCard({ label, value, icon: Icon }: StatCardProps) {
   return (
-    <div className='card p-4 space-y-1'>
+    <div role='group' aria-label={label} className='card p-4 space-y-1'>
       <Icon size={24} strokeWidth={2.5} className='' />
-      <span className='text-metric'>{value}</span>
+      <span data-testid='stat-value' className='text-metric'>
+        {value}
+      </span>
       <p className='font-medium'>{label}</p>
     </div>
   );
