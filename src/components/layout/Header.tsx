@@ -39,13 +39,13 @@ export default function Header() {
         <Logo />
       </Link>
 
-      <div className='flex justify-center items-center space-x-4'>
-        <Link href='/settings' aria-label='Settings' className='flex'>
+      <div className='flex justify-center items-center gap-x-4'>
+        <Link href='/settings' aria-label='Settings' className='flex p-2 -m-2 group'>
           <Settings
             className='
             size-5 lg:size-6
-            text-gray-600 hover:text-gray-800
-            transition duration-300 motion-safe:hover:rotate-30
+            text-gray-600 group-hover:text-gray-800
+            transition duration-300 motion-safe:group-hover:rotate-30
             '
           />
         </Link>
@@ -53,7 +53,7 @@ export default function Header() {
           onClick={handleLogout}
           aria-label='Logout'
           className='
-            flex items-center gap-x-1.5
+            flex items-center gap-x-1.5 p-2 -m-2
             text-sm lg:text-base font-semibold
             text-gray-600 hover:text-red-600
             transition-colors duration-300 cursor-pointer

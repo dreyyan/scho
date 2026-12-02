@@ -7,7 +7,7 @@ export default function Item(props: ItemProps) {
     <div
       className='
       flex justify-between items-center
-      px-4 py-3
+      px-3 py-2 sm:px-4 sm:py-3
       rounded-sm
       bg-gray-50
       border border-gray-300

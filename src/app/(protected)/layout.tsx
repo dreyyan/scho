@@ -13,7 +13,7 @@ export default async function ProtectedLayout({ children }: { children: React.Re
   }
 
   return (
-    <div className='grid min-h-screen sm:grid-cols-[12rem_1fr] grid-rows-[4rem_1fr]'>
+    <div className='grid min-h-screen sm:grid-cols-[12rem_1fr] grid-rows-[auto_1fr]'>
       <header className='col-span-full'>
         <Header />
       </header>

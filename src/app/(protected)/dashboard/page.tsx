@@ -38,8 +38,8 @@ export default function Dashboard() {
 
   return (
     <div className='stack'>
-      <h1 className='text-gray-700'>Dashboard</h1>
-      <div className='stack grid grid-cols-1 xl:grid-cols-2 gap-x-8'>
+      <h1>Dashboard</h1>
+      <div className='grid grid-cols-1 xl:grid-cols-2 gap-x-8 gap-y-2 sm:gap-y-3 md:gap-y-4'>
         {/* Left Section */}
         <div className='stack'>
           <div className='grid grid-cols-3 gap-2 sm:gap-3 md:gap-4'>

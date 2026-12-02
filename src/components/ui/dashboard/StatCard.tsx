@@ -9,7 +9,7 @@ interface StatCardProps {
 
 export default function StatCard({ label, shortLabel, value, icon: Icon }: StatCardProps) {
   return (
-    <div role='group' aria-label={label} className='card flex flex-col gap-1 p-3 sm:p-4'>
+    <div role='group' aria-label={label} className='card gap-1 p-3 sm:p-4'>
       <Icon className='icon' />
       <span data-testid='stat-value' className='text-metric'>
         {value}
