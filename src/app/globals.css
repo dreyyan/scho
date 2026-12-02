@@ -2,18 +2,13 @@
 
 @layer base {
   h1 {
-    font-size: 1.875rem;
-    font-weight: 700;
+    @apply text-xl lg:text-2xl font-bold;
   }
-
   h2 {
-    font-size: 1.5rem;
-    font-weight: 600;
+    @apply text-lg lg:text-xl font-semibold;
   }
-
   h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
+    @apply text-base lg:text-lg font-semibold;
   }
 }
 
@@ -37,6 +32,10 @@
 
   .separator {
     @apply text-gray-500;
+  }
+
+  .stack {
+    @apply space-y-2 sm:space-y-3 md:space-y-4;
   }
 
   .link {
