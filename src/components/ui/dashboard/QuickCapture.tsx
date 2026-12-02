@@ -56,13 +56,13 @@ export default function QuickCapture({ onCapture }: QuickCaptureProps) {
   };
 
   return (
-    <div className='card text-gray-600'>
+    <section className='card'>
       <form className='w-full' onSubmit={handleSubmit}>
         <div className='flex flex-1 justify-between'>
           {/* Top Left Section */}
           <div className='grid grid-cols-[auto_1fr] items-center gap-x-2'>
             <Target className='icon row-span-2' />
-            <h2 className='font-bold'>Quick capture</h2>
+            <h2>Quick capture</h2>
             <span className='col-start-2 text-xs'>Jot it down now, sort it out later.</span>
           </div>
           <div>
@@ -81,6 +81,6 @@ export default function QuickCapture({ onCapture }: QuickCaptureProps) {
           />
         </div>
       </form>
-    </div>
+    </section>
   );
 }

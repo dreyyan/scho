@@ -1,14 +1,16 @@
 'use client';
 
-import { CheckCircle2, CheckSquare2, Inbox, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 
+import useDashboardStats from '@/hooks/useDashboardStats';
+import UpNext from '@/components/ui/dashboard/UpNext';
 import QuickCapture from '@/components/ui/dashboard/QuickCapture';
 import StatCard from '@/components/ui/dashboard/StatCard';
-import useDashboardStats from '@/hooks/useDashboardStats';
 import EmptyState from '@/components/ui/EmptyState';
-import UpNext from '@/components/ui/dashboard/UpNext';
 import TaskProgress from '@/components/ui/dashboard/TaskProgress';
 import QuickActions from '@/components/ui/dashboard/QuickActions';
+
+import { STAT_CARDS_DATA } from '@/lib/constants/dashboard';
 
 export default function Dashboard() {
   const { stats, isLoading, error, retry, totalTasks, incrementInboxItems, updateTaskCompletion } =
@@ -35,21 +37,27 @@ export default function Dashboard() {
   }
 
   return (
-    <div className='space-y-6'>
-      <h1 className='text-gray-700 font-bold'>Dashboard</h1>
-      <div className='grid grid-cols-2 gap-x-8'>
+    <div className='stack'>
+      <h1 className='text-gray-700'>Dashboard</h1>
+      <div className='stack grid grid-cols-1 xl:grid-cols-2 gap-x-8'>
         {/* Left Section */}
-        <div className='space-y-6'>
-          <div className='flex justify-between gap-x-4'>
-            <StatCard icon={Inbox} value={stats.inboxItems} label='Inbox items' />
-            <StatCard icon={CheckSquare2} value={stats.activeTasks} label='Active tasks' />
-            <StatCard icon={CheckCircle2} value={stats.completedTasks} label='Completed tasks' />
+        <div className='stack'>
+          <div className='grid grid-cols-3 gap-2 sm:gap-3 md:gap-4'>
+            {STAT_CARDS_DATA.map((statCard) => (
+              <StatCard
+                key={statCard.key}
+                label={statCard.label}
+                shortLabel={statCard.shortLabel}
+                value={stats[statCard.key]}
+                icon={statCard.icon}
+              />
+            ))}
           </div>
           <QuickCapture onCapture={incrementInboxItems} />
           <UpNext onToggle={updateTaskCompletion} />
         </div>
         {/* Right Section */}
-        <div className='flex flex-col gap-y-6'>
+        <div className='stack'>
           <TaskProgress tasksCompleted={stats.completedTasks} totalTasks={totalTasks} />
           <QuickActions />
         </div>
