@@ -43,6 +43,10 @@
     hover:underline;
   }
 
+  .icon {
+    @apply size-5 sm:size-6;
+  }
+
   .text-caption {
     @apply text-sm text-gray-400;
   }
