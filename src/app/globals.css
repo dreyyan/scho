@@ -24,6 +24,8 @@
 
   .card {
     @apply w-full
+    flex flex-col
+    gap-y-1 md:gap-y-2 lg:gap-y-4
     p-3 sm:p-4 md:p-5 lg:p-6
     bg-gray-100
     text-gray-600

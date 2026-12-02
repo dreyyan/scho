@@ -76,11 +76,12 @@ export default function UpNext({ onToggle }: UpNextProps) {
   }
 
   return (
-    <section className='card flex flex-col gap-y-2 lg:gap-y-3'>
+    <section className='card'>
       <header className='card-header'>
         <CalendarArrowUp className='icon' />
         <h2>Up next</h2>
       </header>
+
       {content}
     </section>
   );

@@ -11,25 +11,19 @@ export default function TaskProgress({ tasksCompleted, totalTasks }: TaskProgres
   const percent = getCompletionPercent(tasksCompleted, totalTasks);
 
   return (
-    <div className='space-y-1'>
+    <section className='card'>
       <header className='card-header'>
-        <LoaderCircle size={20} />
-        <h2 className='text-gray-700 font-bold'>Task progress</h2>
+        <LoaderCircle className='icon' />
+        <h2>Task progress</h2>
       </header>
 
-      <section
-        className='
-        card p-4
-        flex flex-col
-        gap-y-1
-      '
-      >
+      <div className='flex flex-col gap-y-1'>
         <span className='text-metric'>{percent}%</span>
         <ProgressBar percent={percent} />
-        <span className='text-xs'>
+        <span className='text-xs sm:text-sm'>
           <b>{tasksCompleted}</b> of <b>{totalTasks}</b> task{totalTasks !== 1 ? 's' : ''} completed
         </span>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
