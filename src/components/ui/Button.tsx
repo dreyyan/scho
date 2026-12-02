@@ -25,11 +25,11 @@ export function buttonStyles(
 ) {
   return `flex justify-center items-center
         h-full w-full
-        text-sm font-bold
+        text-xs sm:text-sm lg:text-base font-bold
         text-white
         bg-linear-to-r
-        ${hasIcon ? 'pl-3 pr-4' : 'px-4'}
-        py-2
+        ${hasIcon ? 'gap-x-1 pl-3 pr-4' : 'px-4'}
+        py-2 md:py-2.5
         rounded-md
         transition-colors duration-300
         whitespace-nowrap
@@ -51,8 +51,8 @@ export default function Button({
       onClick={onClick}
       className={buttonStyles(variant, !!Icon, disabled)}
     >
-      {Icon && <Icon size={16} className='mr-1' />}
-      {label}
+      {Icon && <Icon className='size-4' />}
+      <span>{label}</span>
     </button>
   );
 }

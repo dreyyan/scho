@@ -34,7 +34,7 @@
   }
 
   .card-header {
-    @apply flex items-center gap-x-2;
+    @apply flex items-center gap-x-2 pl-0.5 lg:pl-1;
   }
 
   .separator {
