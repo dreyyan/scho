@@ -29,7 +29,7 @@ export default async function ProtectedLayout({ children }: { children: React.Re
         py-6 sm:py-7 md:py-8 lg:py-9
       '
       >
-        {children}
+        <div className='max-w-4xl mx-auto'>{children}</div>
       </main>
     </div>
   );

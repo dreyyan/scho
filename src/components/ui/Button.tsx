@@ -25,10 +25,10 @@ export function buttonStyles(
 ) {
   return `flex justify-center items-center
         h-full w-full
-        text-xs sm:text-sm lg:text-base font-bold
+        text-xs sm:text-sm font-bold
         text-white
         bg-linear-to-r
-        ${hasIcon ? 'gap-x-1 pl-3 pr-4' : 'px-4'}
+        ${hasIcon ? 'gap-x-1 px-3 sm:pr-4' : 'px-4'}
         py-2 md:py-2.5
         rounded-md
         transition-colors duration-300
@@ -49,10 +49,11 @@ export default function Button({
       type={type}
       disabled={disabled}
       onClick={onClick}
+      aria-label={label}
       className={buttonStyles(variant, !!Icon, disabled)}
     >
       {Icon && <Icon className='size-4' />}
-      <span>{label}</span>
+      <span className={Icon ? 'hidden sm:inline' : undefined}>{label}</span>
     </button>
   );
 }

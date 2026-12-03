@@ -24,10 +24,12 @@ export default function FilterGroup<T extends string>({
           aria-pressed={option.value === value}
           className={`
             rounded-full
-            px-4 py-1
-            ${option.value === value ? 'bg-gray-100' : 'bg-transparent'}
-            text-xs
+            px-4 sm:px-4.5 lg:px-5
+            py-1 sm:py-1.5
+            ${option.value === value ? 'bg-gray-100 shadow-sm' : 'bg-transparent hover:bg-gray-300'}
+            text-xs lg:text-sm
             cursor-pointer
+            transition-all duration-200
           `}
         >
           {option.label}

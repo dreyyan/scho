@@ -218,9 +218,9 @@ export default function Tasks() {
   }, [searchParams, router]);
 
   return (
-    <div className='space-y-1'>
+    <div className='stack'>
       <header className='flex justify-between items-center'>
-        <h1 className='text-gray-700 font-bold'>Tasks</h1>
+        <h1>Tasks</h1>
         <FilterGroup options={STATUS_OPTIONS} value={status} onChange={changeStatus} />
       </header>
 
@@ -228,7 +228,7 @@ export default function Tasks() {
         className='
         card
         flex flex-col
-        min-h-109
+        min-h-80
       '
       >
         <Toolbar
