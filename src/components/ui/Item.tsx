@@ -14,7 +14,8 @@ export default function Item(props: ItemProps) {
       rounded-sm
       bg-gray-50
       border border-gray-300
-      shadow
+      transition-colors duration-200
+      hover:bg-white
     '
     >
       <div className='flex justify-center items-center space-x-3 min-w-0'>
@@ -30,6 +31,9 @@ export default function Item(props: ItemProps) {
                 appearance-none
                 size-5 sm:size-5.5 md:size-6 rounded-full
                 border-2 border-gray-600
+                hover:checked:bg-green-700
+                hover:checked:border-green-700
+                hover:not-checked:bg-gray-200
                 checked:bg-green-600
                 checked:border-green-600
                 active:bg-gray-300
@@ -91,7 +95,7 @@ export default function Item(props: ItemProps) {
             aria-label={`Edit ${props.title}`}
             className='
               item-button
-              text-gray-700
+              text-gray-600
               hover:text-gray-900
               hover:bg-gray-200
             '
