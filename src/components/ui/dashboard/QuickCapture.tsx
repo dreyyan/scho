@@ -57,7 +57,7 @@ export default function QuickCapture({ onCapture }: QuickCaptureProps) {
 
   return (
     <section className='card'>
-      <form className='flex flex-col gap-y-1 md:gap-y-2 lg:gap-y-4' onSubmit={handleSubmit}>
+      <form className='flex flex-col gap-y-2 lg:gap-y-4' onSubmit={handleSubmit}>
         <div className='flex justify-between'>
           {/* Top Left Section */}
           <div className='grid grid-cols-[auto_1fr] items-center gap-x-2'>
