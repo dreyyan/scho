@@ -1,5 +1,6 @@
 import { auth } from '@/auth';
 import Header from '@/components/layout/Header';
+import MobileNav from '@/components/layout/MobileNav';
 import Sidebar from '@/components/layout/Sidebar';
 import { redirect } from 'next/navigation';
 
@@ -31,6 +32,7 @@ export default async function ProtectedLayout({ children }: { children: React.Re
       >
         <div className='max-w-4xl mx-auto'>{children}</div>
       </main>
+      <MobileNav />
     </div>
   );
 }
