@@ -51,7 +51,11 @@
   }
 
   .icon {
-    @apply size-5 sm:size-6;
+    @apply size-5 sm:size-6 shrink-0;
+  }
+
+  .icon-small {
+    @apply size-4 sm:size-4.5 shrink-0;
   }
 
   .text-caption {
@@ -60,5 +64,17 @@
 
   .text-metric {
     @apply text-3xl lg:text-4xl font-bold;
+  }
+
+  .item-title {
+    @apply text-sm sm:text-base font-semibold text-gray-800 truncate;
+  }
+
+  .item-description {
+    @apply text-xs sm:text-sm text-gray-600 whitespace-nowrap truncate;
+  }
+
+  .item-button {
+    @apply p-2 sm:p-2.5 rounded transition-colors duration-300 cursor-pointer;
   }
 }

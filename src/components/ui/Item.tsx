@@ -3,6 +3,9 @@ import { ItemProps } from '@/types/item';
 import { formatDeadline } from '@/lib/utils/date';
 
 export default function Item(props: ItemProps) {
+  const isCompleted = props.category === 'Task' && props.isChecked;
+  const titleClassName = `item-title ${isCompleted ? 'line-through text-gray-400' : ''}`;
+
   return (
     <div
       className='
@@ -25,10 +28,10 @@ export default function Item(props: ItemProps) {
               className='
                 peer
                 appearance-none
-                size-6 rounded-full
+                size-5 sm:size-5.5 md:size-6 rounded-full
                 border-2 border-gray-600
                 checked:bg-green-600
-                checked:border-green-700
+                checked:border-green-600
                 active:bg-gray-300
                 active:border-gray-800
                 cursor-pointer
@@ -50,9 +53,9 @@ export default function Item(props: ItemProps) {
           </label>
         )}
         {props.category === 'Link' ? (
-          <Link size={20} className='text-gray-600' />
+          <Link className='icon text-gray-600' />
         ) : props.category === 'Note' ? (
-          <File size={20} className='text-gray-600' />
+          <File className='icon text-gray-600' />
         ) : (
           ''
         )}
@@ -63,16 +66,16 @@ export default function Item(props: ItemProps) {
               type='button'
               onClick={props.onView}
               aria-label={`View ${props.title}`}
-              className='text-left text-sm font-semibold text-gray-800 hover:underline hover:cursor-pointer truncate'
+              className={`${titleClassName} text-left hover:underline cursor-pointer`}
             >
               {props.title}
             </button>
           ) : (
-            <span className='text-sm font-semibold text-gray-800 truncate'>{props.title}</span>
+            <span className={titleClassName}>{props.title}</span>
           )}
-          <span className='text-xs'>
-            {props.category}&nbsp;·&nbsp;
-            <span className='text-gray-500'>
+          <span className='item-description'>
+            <span className='font-semibold'>{props.category}&nbsp;·&nbsp;</span>
+            <span>
               {props.category === 'Link' || props.category === 'Note'
                 ? props.createdAt
                 : formatDeadline(props.deadline)}
@@ -87,16 +90,13 @@ export default function Item(props: ItemProps) {
             onClick={props.onEdit}
             aria-label={`Edit ${props.title}`}
             className='
-              p-2
-              rounded
+              item-button
               text-gray-700
-              transition-colors duration-300
               hover:text-gray-900
               hover:bg-gray-200
-              cursor-pointer
             '
           >
-            <SquarePen size={16} className='' />
+            <SquarePen className='icon-small' />
           </button>
         )}
 
@@ -106,16 +106,13 @@ export default function Item(props: ItemProps) {
             onClick={props.onConvert}
             aria-label={`Convert ${props.title} to task`}
             className='
-              p-2
-              rounded
+              item-button
               text-gray-700
-              transition-colors duration-300
               hover:text-gray-900
               hover:bg-gray-200
-              cursor-pointer
             '
           >
-            <ArrowRightLeft size={16} className='' />
+            <ArrowRightLeft className='icon-small' />
           </button>
         )}
 
@@ -124,16 +121,13 @@ export default function Item(props: ItemProps) {
             onClick={props.onDelete}
             aria-label={`Delete ${props.title}`}
             className='
-              p-2
-              rounded
+              item-button
               text-red-700
-              transition-colors duration-300
               hover:text-red-900
               hover:bg-red-100
-              cursor-pointer
             '
           >
-            <X size={16} className='' />
+            <X className='icon-small' />
           </button>
         )}
       </div>

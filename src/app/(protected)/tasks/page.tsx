@@ -227,7 +227,6 @@ export default function Tasks() {
       <main
         className='
         card
-        flex flex-col
         min-h-80
       '
       >
@@ -269,15 +268,7 @@ export default function Tasks() {
         />
       </main>
 
-      <div
-        className='
-        flex justify-center items-center
-        mb-4 px-3 py-3
-        text-sm
-      '
-      >
-        <Pagination page={currentPage} totalPages={totalPages} onPageChange={changePage} />
-      </div>
+      <Pagination page={currentPage} totalPages={totalPages} onPageChange={changePage} />
     </div>
   );
 }

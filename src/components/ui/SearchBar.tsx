@@ -17,8 +17,9 @@ export default function SearchBar({
       className='
         flex items-center gap-x-2
         px-3 py-2.5
-        rounded-md border border-gray-300 bg-gray-50
+        rounded-md border border-gray-300 bg-white
         h-full w-full
+        focus-within:ring focus-within:ring-green-500
         '
     >
       <Search size={16} className='' />
@@ -29,6 +30,7 @@ export default function SearchBar({
         placeholder={placeholder}
         aria-label={placeholder}
         className='
+          w-full min-w-0
           text-xs
           outline-none
         '

@@ -10,7 +10,7 @@ interface PaginationProps {
 export default function Pagination({ page, totalPages, onPageChange }: PaginationProps) {
   if (totalPages <= 1) return null;
   return (
-    <div className='flex justify-center items-center gap-x-4'>
+    <div className='flex justify-center items-center gap-x-4 mb-4 px-3 py-3 text-sm'>
       <Button
         label='<'
         variant='primary'
