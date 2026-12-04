@@ -114,7 +114,7 @@ export default function Login() {
 
           <div className='space-y-3'>
             <Button label='Login' variant='primary' type='submit' />
-            <span className='flex justify-center items-center gap-x-1 text-sm text-gray-800'>
+            <span className='flex flex-wrap justify-center items-center gap-x-1 text-sm text-gray-800'>
               Don&apos;t have an account yet?
               <Link href='/register' className='link'>
                 Create an Account

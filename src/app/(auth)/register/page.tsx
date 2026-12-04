@@ -160,7 +160,7 @@ export default function Register() {
 
           <div className='space-y-3'>
             <Button label='Create Account' variant='primary' type='submit' />
-            <span className='flex justify-center items-center gap-x-1 text-sm text-gray-800'>
+            <span className='flex flex-wrap justify-center items-center gap-x-1 text-sm text-gray-800'>
               Already have an account?
               <Link href='/login' className='link'>
                 Login
