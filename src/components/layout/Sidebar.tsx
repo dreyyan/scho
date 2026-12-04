@@ -1,7 +1,7 @@
 'use client';
 
+import { NAV_LINKS } from '@/lib/constants/navigation';
 import SidebarItem from './SidebarItem';
-import { LayoutDashboard, Inbox, SquareCheck } from 'lucide-react';
 
 export default function Sidebar() {
   return (
@@ -13,9 +13,14 @@ export default function Sidebar() {
       bg-gray-50
     '
     >
-      <SidebarItem label='Dashboard' href='/dashboard' icon={LayoutDashboard} />
-      <SidebarItem label='Inbox' href='/inbox' icon={Inbox} />
-      <SidebarItem label='Tasks' href='/tasks' icon={SquareCheck} />
+      {NAV_LINKS.map((navLink) => (
+        <SidebarItem
+          key={navLink.label}
+          label={navLink.label}
+          href={navLink.href}
+          icon={navLink.icon}
+        />
+      ))}
     </div>
   );
 }
