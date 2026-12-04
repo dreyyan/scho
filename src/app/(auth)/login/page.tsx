@@ -78,53 +78,51 @@ export default function Login() {
   };
 
   return (
-    <div className='flex min-h-screen justify-center items-center'>
-      <section className='form'>
-        <form noValidate data-hydrated={isHydrated} onSubmit={handleLogin}>
-          <fieldset disabled={!isHydrated} className='space-y-6'>
-            <header className='mb-4'>
-              <Logo />
-              <h1 className='text-gray-700'>Login</h1>
-            </header>
+    <section className='form'>
+      <form noValidate data-hydrated={isHydrated} onSubmit={handleLogin}>
+        <fieldset disabled={!isHydrated} className='space-y-6'>
+          <header className='mb-4'>
+            <Logo />
+            <h1 className='text-gray-700'>Login</h1>
+          </header>
 
-            <div className='space-y-4'>
-              <InputField
-                id='email'
-                name='email'
-                label='Email'
-                type='email'
-                placeholder='example@domain.com'
-                value={loginForm.email}
-                onChange={handleChange}
-                required
-                error={errors.email}
-              />
+          <div className='space-y-4'>
+            <InputField
+              id='email'
+              name='email'
+              label='Email'
+              type='email'
+              placeholder='example@domain.com'
+              value={loginForm.email}
+              onChange={handleChange}
+              required
+              error={errors.email}
+            />
 
-              <InputField
-                id='password'
-                name='password'
-                label='Password'
-                type='password'
-                placeholder='********'
-                value={loginForm.password}
-                onChange={handleChange}
-                required
-                error={errors.password}
-              />
-            </div>
+            <InputField
+              id='password'
+              name='password'
+              label='Password'
+              type='password'
+              placeholder='********'
+              value={loginForm.password}
+              onChange={handleChange}
+              required
+              error={errors.password}
+            />
+          </div>
 
-            <div className='space-y-3'>
-              <Button label='Login' variant='primary' type='submit' />
-              <span className='flex justify-center items-center gap-x-1 text-sm text-gray-800'>
-                Don&apos;t have an account yet?
-                <Link href='/register' className='link'>
-                  Create an Account
-                </Link>
-              </span>
-            </div>
-          </fieldset>
-        </form>
-      </section>
-    </div>
+          <div className='space-y-3'>
+            <Button label='Login' variant='primary' type='submit' />
+            <span className='flex flex-wrap justify-center items-center gap-x-1 text-sm text-gray-800'>
+              Don&apos;t have an account yet?
+              <Link href='/register' className='link'>
+                Create an Account
+              </Link>
+            </span>
+          </div>
+        </fieldset>
+      </form>
+    </section>
   );
 }

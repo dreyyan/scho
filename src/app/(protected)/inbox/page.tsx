@@ -301,17 +301,16 @@ export default function Inbox() {
   };
 
   return (
-    <div className='space-y-1'>
+    <div className='stack'>
       <header className='flex justify-between items-center'>
-        <h1 className='text-gray-700 font-bold'>Inbox</h1>
+        <h1>Inbox</h1>
         <FilterGroup options={TYPE_OPTIONS} value={type} onChange={changeType} />
       </header>
 
       <main
         className='
         card
-        flex flex-col
-        min-h-109
+        min-h-80
       '
       >
         <Toolbar
@@ -348,15 +347,7 @@ export default function Inbox() {
         />
       </main>
 
-      <div
-        className='
-        flex justify-center items-center
-        mb-4 px-3 py-3
-        text-sm
-      '
-      >
-        <Pagination page={currentPage} totalPages={totalPages} onPageChange={changePage} />
-      </div>
+      <Pagination page={currentPage} totalPages={totalPages} onPageChange={changePage} />
     </div>
   );
 }

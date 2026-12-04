@@ -20,7 +20,7 @@ export default function Filter<T extends string>({ value, onChange, options }: F
           w-auto h-10
           px-3 py-2
           rounded-md
-          bg-gray-50
+          bg-white
           border border-gray-300
           focus:outline-none
           focus:ring focus:ring-green-500

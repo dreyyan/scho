@@ -9,7 +9,7 @@ export default function ProgressBar({ percent }: ProgressBarProps) {
       aria-valuenow={percent}
       aria-valuemin={0}
       aria-valuemax={100}
-      className='w-full h-2 bg-gray-400 rounded-full'
+      className='w-full h-2 lg:h-3 bg-gray-400 rounded-full'
     >
       <div
         style={{ width: `${percent}%` }}

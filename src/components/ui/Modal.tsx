@@ -37,9 +37,11 @@ export default function Modal({
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       className='
-      m-auto w-sm max-w-md
+      m-auto w-[calc(100%-2rem)] max-w-sm
       rounded-lg
       shadow-xl
+      backdrop:bg-black/50
+      backdrop:backdrop-blur
       '
     >
       {/* Variant indicator */}
@@ -69,10 +71,10 @@ export default function Modal({
             className='
               transition-colors duration-200
               cursor-pointer
-              hover:text-gray-400
+              p-2 -m-2 text-gray-500 hover:text-gray-700
             '
           >
-            <X size={20} className='ml-2' />
+            <X className='icon' />
           </button>
         </div>
 
@@ -87,18 +89,18 @@ export default function Modal({
         {children && <div className='py-2'>{children}</div>}
 
         {/* Actions */}
-        <div className='flex justify-end gap-x-2'>
+        <div className='flex flex-col-reverse sm:flex-row justify-end gap-2'>
           {secondaryAction && (
             <button
               type='button'
               onClick={secondaryAction.onClick}
               className='
-                text-gray-400 text-sm font-semibold
+                text-gray-600 text-sm
                 px-4 py-2
                 rounded-md
                 cursor-pointer
                 transition-colors duration-300
-                hover:text-gray-200
+                hover:text-gray-800
             '
             >
               {secondaryAction.label}

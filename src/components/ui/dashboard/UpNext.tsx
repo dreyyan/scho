@@ -76,21 +76,13 @@ export default function UpNext({ onToggle }: UpNextProps) {
   }
 
   return (
-    <div className='space-y-1'>
+    <section className='card'>
       <header className='card-header'>
-        <CalendarArrowUp size={20} />
-        <h2 className='text-gray-700 font-bold'>Up next</h2>
+        <CalendarArrowUp className='icon' />
+        <h2>Up next</h2>
       </header>
 
-      <section
-        className='
-        card
-        flex flex-col
-        h-auto
-      '
-      >
-        {content}
-      </section>
-    </div>
+      {content}
+    </section>
   );
 }

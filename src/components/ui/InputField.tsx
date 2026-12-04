@@ -6,6 +6,7 @@ interface InputFieldProps {
   id: string;
   name: string;
   label?: string;
+  hideLabel?: boolean;
   type: 'text' | 'email' | 'password' | 'date' | 'datetime-local';
   placeholder?: string;
   'aria-describedby'?: string;
@@ -19,6 +20,7 @@ export default function InputField({
   id,
   name,
   label,
+  hideLabel = false,
   type,
   placeholder,
   'aria-describedby': describedBy,
@@ -33,21 +35,16 @@ export default function InputField({
 
   return (
     <div className='flex flex-col'>
-      <span className='space-x-0.5'>
-        <label
-          htmlFor={id}
-          className='
-          mb-1
-          text-sm font-semibold
-          text-gray-700
-        '
-        >
-          {label}
-        </label>
-        <span className='text-red-700'>{required && '*'}</span>
-      </span>
+      {label && (
+        <span className={hideLabel ? 'sr-only' : 'mb-0.5 sm:mb-1 space-x-0.5 text-xs sm:text-sm'}>
+          <label htmlFor={id} className='font-semibold text-gray-700'>
+            {label}
+          </label>
+          <span className='text-red-700'>{required && '*'}</span>
+        </span>
+      )}
 
-      <div className='relative bg-gray-50'>
+      <div className='relative bg-white'>
         <input
           id={id}
           name={name}
@@ -58,8 +55,8 @@ export default function InputField({
           onChange={onChange}
           required={required}
           className='
-            px-3 py-2 w-full rounded border border-gray-300
-            text-sm
+            px-3 md:px-3.5 py-2 lg:py-2.5 w-full rounded border border-gray-300
+            text-xs lg:text-sm
             placeholder-gray-300
             transition-colors duration-300
             outline-none
@@ -77,12 +74,12 @@ export default function InputField({
               absolute right-3 top-1/2
               -translate-y-1/2
               h-full
-              pl-4 pr-1
+              pl-4 pr-0.5 sm:pr-1
               text-gray-500 hover:text-gray-700
               cursor-pointer
             '
           >
-            {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+            {showPassword ? <EyeOff className='size-4' /> : <Eye className='size-4' />}
           </button>
         )}
       </div>

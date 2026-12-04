@@ -1,4 +1,5 @@
 import type { TaskResponse } from '@/types/task';
+import type { LucideIcon } from 'lucide-react';
 
 /**
  * Represents the dashboard's statistics data.
@@ -28,3 +29,13 @@ export interface GetUpcomingTasksResponse {
     upcomingTasks: TaskResponse[];
   };
 }
+
+/**
+ * Represents a stat card's data.
+ */
+export type StatCardData = {
+  key: keyof DashboardStats;
+  label: string;
+  shortLabel: string;
+  icon: LucideIcon;
+};

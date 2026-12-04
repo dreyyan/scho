@@ -77,7 +77,7 @@ export default function TaskList({
   }
 
   return (
-    <ul className='flex flex-1 flex-col gap-y-2'>
+    <ul className='flex flex-1 flex-col gap-y-1 sm:gap-y-1.5 md:gap-y-2'>
       {paginatedTasks.map((task) => (
         <li key={task.id}>
           <Item

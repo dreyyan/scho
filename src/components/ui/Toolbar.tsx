@@ -20,21 +20,27 @@ export default function Toolbar<F extends string, S extends string>({
   return (
     <div
       className='
-      flex justify-between items-center
-      h-10 gap-x-3 mb-4
+      flex flex-col gap-3
+      mb-1 sm:mb-1.5
+      lg:flex-row lg:items-center
     '
     >
-      <div className='flex items-center h-10 gap-x-2'>
+      <div className='h-10 lg:w-64'>
         <SearchBar {...search} />
-        {filter && <Filter {...filter} />}
-        {sort && <Sort {...sort} />}
       </div>
 
-      {action && (
-        <div className='h-full'>
-          <Button {...action} />
+      <div className='flex flex-1 justify-between h-10 gap-x-2'>
+        <div className='flex items-center h-full gap-x-2'>
+          {filter && <Filter {...filter} />}
+          {sort && <Sort {...sort} />}
         </div>
-      )}
+
+        {action && (
+          <div className='shrink-0'>
+            <Button {...action} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

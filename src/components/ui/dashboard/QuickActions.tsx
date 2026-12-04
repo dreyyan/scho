@@ -4,29 +4,22 @@ import Link from 'next/link';
 
 export default function QuickActions() {
   return (
-    <div className='space-y-1'>
+    <section className='card'>
       <header className='card-header'>
-        <Zap size={20} />
-        <h2 className='text-gray-700 font-bold'>Quick actions</h2>
+        <Zap className='icon' />
+        <h2>Quick actions</h2>
       </header>
 
-      <section
-        className='
-        card
-        flex flex-col
-        h-auto
-        gap-y-2
-      '
-      >
-        <Link href='/tasks?action=add' className={`gap-x-1 ${buttonStyles('primary', true)}`}>
-          <Plus size={16} strokeWidth={2.5} />
+      <div className='flex flex-col gap-y-1 sm:gap-y-2'>
+        <Link href='/tasks?action=add' className={buttonStyles('primary', true)}>
+          <Plus className='size-4 stroke-[2.5]' />
           New task
         </Link>
-        <Link href='/inbox' className={`gap-x-1 ${buttonStyles('secondary', true)}`}>
-          <Inbox size={16} strokeWidth={2.5} />
+        <Link href='/inbox' className={buttonStyles('secondary', true)}>
+          <Inbox className='size-4 stroke-[2.5]' />
           Open inbox
         </Link>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
