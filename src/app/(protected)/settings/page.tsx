@@ -110,17 +110,15 @@ export default function Settings() {
   if (!accountInformation) return null;
 
   return (
-    <div className='space-y-1'>
+    <div className='stack'>
       <header className='flex justify-between items-center'>
-        <h1 className='text-gray-700 font-bold'>Settings</h1>
+        <h1>Settings</h1>
       </header>
 
       <main
         className='
         card
-        flex flex-col
-        min-h-109
-        gap-y-4
+        min-h-80
       '
       >
         <AccountInformationForm
@@ -128,7 +126,7 @@ export default function Settings() {
           isSubmitting={isSubmittingAccountInformation}
           onSubmit={handleUpdateAccountInformation}
         />
-        <hr className='text-gray-400' />
+        <hr className='my-3 text-gray-400' />
         <ChangePasswordForm
           key={passwordFormKey}
           isSubmitting={isSubmittingChangePassword}
