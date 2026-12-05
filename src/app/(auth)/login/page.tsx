@@ -2,16 +2,17 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { signIn } from 'next-auth/react';
+import Link from 'next/link';
 
 import useModal from '@/hooks/useModal';
 import useIsHydrated from '@/hooks/useIsHydrated';
 
+import Logo from '@/components/ui/Logo';
 import Button from '@/components/ui/Button';
 import InputField from '@/components/ui/InputField';
-import Logo from '@/components/ui/Logo';
+
 import { LoginFormData, LoginFormErrors } from '@/types/auth';
-import { signIn } from 'next-auth/react';
-import Link from 'next/link';
 
 export default function Login() {
   const { openModal, closeModal } = useModal();
@@ -83,7 +84,7 @@ export default function Login() {
         <fieldset disabled={!isHydrated} className='space-y-6'>
           <header className='mb-4'>
             <Logo />
-            <h1 className='text-gray-700'>Login</h1>
+            <h1>Login</h1>
           </header>
 
           <div className='space-y-4'>
