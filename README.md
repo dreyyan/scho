@@ -1,6 +1,6 @@
 # Scho
 
-A full-stack personal organization application for capturing and managing tasks, reminders, notes, and saved links in one centralized platform.
+A full-stack personal organization application for capturing and managing tasks, text notes, and saved links in one centralized platform.
 
 ## Overview
 
@@ -10,28 +10,29 @@ Inspired by the limitations of using messaging applications as personal storage 
 
 ## Features
 
-The following features are planned for the application:
-
-- **Tasks** — Create, organize, and track tasks.
-- **Reminders** — Schedule reminders for important activities.
-- **Notes** — Capture and manage personal notes.
-- **Saved Links** — Store and organize useful links.
-- **Centralized Organization** — Access personal information from one place.
+- **Quick Capture & Inbox** — Save text and links in a centralized inbox. Links are detected automatically.
+- **Task Management** — Create, edit, complete, and delete tasks, with optional deadlines.
+- **Inbox-to-Task Conversion** — Turn any captured item into a task.
+- **Search, Filter & Sort** — Find inbox items and tasks quickly, with pagination for long lists.
+- **Dashboard** — See task and inbox statistics, capture items, view upcoming tasks, and track task progress.
+- **Account Settings** — Update account information and change your password.
+- **Authentication** — Private accounts, so your information is accessible only to you.
+- **Responsive Layout** — Works on phones, tablets, and desktops, with a sidebar on wider screens and a bottom navigation bar on phones.
 
 ## Tech Stack
 
-| Layer          | Technology   |
-| -------------- | ------------ |
-| Language       | TypeScript   |
-| Framework      | Next.js      |
-| Styling        | Tailwind CSS |
-| Database       | PostgreSQL   |
-| ORM            | Prisma       |
-| Authentication | Auth.js      |
-| Validation     | Zod          |
-| Unit Testing   | Vitest       |
-| E2E Testing    | Playwright   |
-| Deployment     | Vercel       |
+| Layer          | Technology        |
+| -------------- | ----------------- |
+| Language       | TypeScript        |
+| Framework      | Next.js 16        |
+| Styling        | Tailwind CSS 4    |
+| Database       | PostgreSQL        |
+| ORM            | Prisma 7          |
+| Authentication | Auth.js v5 (beta) |
+| Validation     | Zod 4             |
+| Unit Testing   | Vitest            |
+| E2E Testing    | Playwright        |
+| Deployment     | Vercel            |
 
 ## Recommended VS Code Extensions
 
@@ -43,8 +44,9 @@ The following features are planned for the application:
 
 Ensure the following are installed:
 
-- Node.js (a version supported by the project)
+- Node.js 20.9 or later
 - pnpm
+- PostgreSQL
 
 ### Installation
 
@@ -61,23 +63,59 @@ Ensure the following are installed:
    pnpm install
    ```
 
-3. Start the development server:
+3. Create a `.env` file in the project root with the following variables:
+
+   | Variable            | Description                                     |
+   | ------------------- | ----------------------------------------------- |
+   | `DATABASE_URL`      | PostgreSQL connection string for development    |
+   | `AUTH_SECRET`       | Secret used by Auth.js to sign sessions         |
+   | `PORT`              | Port for the development server (e.g. `3000`)   |
+   | `TEST_DATABASE_URL` | PostgreSQL connection string for tests          |
+   | `TEST_EMAIL`        | Email of the test user used by the E2E tests    |
+   | `TEST_PASSWORD`     | Password of the test user used by the E2E tests |
+
+   You can generate an `AUTH_SECRET` with:
+
+   ```bash
+   pnpm dlx auth secret
+   ```
+
+4. Set up the database:
+
+   ```bash
+   pnpm exec prisma migrate dev
+   pnpm exec prisma generate
+   ```
+
+   To check the connection, run `pnpm db:test`.
+
+5. Start the development server:
 
    ```bash
    pnpm dev
    ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+6. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Available Scripts
 
-| Command                  | Description                                     |
-| ------------------------ | ----------------------------------------------- |
-| `pnpm dev`               | Start the development server                    |
-| `pnpm build`             | Create a production build                       |
-| `pnpm start`             | Start the production server after building      |
-| `pnpm lint`              | Run ESLint                                      |
-| `pnpm exec tsc --noEmit` | Check TypeScript types without generating files |
+| Command              | Description                                     |
+| -------------------- | ----------------------------------------------- |
+| `pnpm dev`           | Start the development server                    |
+| `pnpm build`         | Create a production build                       |
+| `pnpm start`         | Start the production server after building      |
+| `pnpm lint`          | Run ESLint                                      |
+| `pnpm typecheck`     | Generate route types and check TypeScript types |
+| `pnpm format`        | Format all files with Prettier                  |
+| `pnpm format:check`  | Check formatting without changing files         |
+| `pnpm check`         | Run the format check, lint, and type check      |
+| `pnpm fix`           | Format files and fix lint issues                |
+| `pnpm test`          | Run unit and integration tests in watch mode    |
+| `pnpm test:run`      | Run unit and integration tests once             |
+| `pnpm test:e2e`      | Run the E2E tests                               |
+| `pnpm test:e2e:ui`   | Run the E2E tests in Playwright's UI mode       |
+| `pnpm db:test`       | Test the database connection                    |
+| `pnpm db:seed:tasks` | Seed the database with sample tasks             |
 
 ### Development Milestones
 
@@ -87,9 +125,9 @@ Ensure the following are installed:
 - [x] Authentication
 - [x] Page Navigation & Task Management
 - [x] Quick Capture & Inbox
-- [ ] Settings
-- [ ] Dashboard & Polishing
-- [ ] Finalize Software Project Plan
+- [x] Settings
+- [x] Dashboard & Polishing
+- [x] Finalize Software Project Plan
 - [ ] Deployment
 
 ## Links
