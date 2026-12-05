@@ -133,7 +133,7 @@ Ensure the following are installed:
 ## Links
 
 - **Documentation:** [Scho — Software Project Plan](https://docs.google.com/document/d/1GzHNib61uVD3W82EIjG2NSWoP_l_TJ0RdUnUWVN1pA4)
-- **Live Application:** Coming soon
+- **Live Application:** [Scho](https://scho-nine.vercel.app)
 
 ## License
 
