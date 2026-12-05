@@ -37,10 +37,6 @@
     @apply flex items-center gap-x-2 pl-0.5 lg:pl-1;
   }
 
-  .separator {
-    @apply text-gray-500;
-  }
-
   .stack {
     @apply space-y-2 sm:space-y-3 md:space-y-4;
   }
