@@ -1,8 +1,9 @@
 import { auth } from '@/auth';
+import { redirect } from 'next/navigation';
+
 import Header from '@/components/layout/Header';
 import MobileNav from '@/components/layout/MobileNav';
 import Sidebar from '@/components/layout/Sidebar';
-import { redirect } from 'next/navigation';
 
 export const instant = false;
 
