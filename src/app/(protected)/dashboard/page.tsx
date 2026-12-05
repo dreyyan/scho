@@ -2,13 +2,14 @@
 
 import { Loader2 } from 'lucide-react';
 
-import useDashboardStats from '@/hooks/useDashboardStats';
-import UpNext from '@/components/ui/dashboard/UpNext';
+import EmptyState from '@/components/ui/EmptyState';
+import QuickActions from '@/components/ui/dashboard/QuickActions';
 import QuickCapture from '@/components/ui/dashboard/QuickCapture';
 import StatCard from '@/components/ui/dashboard/StatCard';
-import EmptyState from '@/components/ui/EmptyState';
 import TaskProgress from '@/components/ui/dashboard/TaskProgress';
-import QuickActions from '@/components/ui/dashboard/QuickActions';
+import UpNext from '@/components/ui/dashboard/UpNext';
+
+import useDashboardStats from '@/hooks/useDashboardStats';
 
 import { STAT_CARDS_DATA } from '@/lib/constants/dashboard';
 
