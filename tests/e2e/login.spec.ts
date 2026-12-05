@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
+
 import { validLoginData } from '../fixtures/auth';
+
 import { generateRandomEmail } from '../helpers/generateRandomEmail';
 import { getLoginForm } from '../helpers/getLoginForm';
 

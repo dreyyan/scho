@@ -1,7 +1,9 @@
 import { test as setup, expect } from '@playwright/test';
-import { generateRandomEmail } from '../helpers/generateRandomEmail';
+
 import { validLoginData } from '../fixtures/auth';
 import { AUTH_FILE } from './constants';
+
+import { generateRandomEmail } from '../helpers/generateRandomEmail';
 import { getLoginForm } from '../helpers/getLoginForm';
 
 const testLoginData = {

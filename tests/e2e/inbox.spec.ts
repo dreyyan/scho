@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
+
 import { validInboxItemCreationData } from '../fixtures/inbox';
-import { getInboxItemForm } from '../helpers/inbox/getInboxItemForm';
+
 import { createInboxItem } from '../helpers/inbox/createInboxItem';
+import { getInboxItemForm } from '../helpers/inbox/getInboxItemForm';
 import { getTaskForm } from '../helpers/task/getTaskForm';
 
 const INBOX_URL = '/inbox';
