@@ -9,7 +9,10 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: 'Scho',
+  title: {
+    template: '%s | Scho',
+    default: 'Scho',
+  },
   description:
     'A full-stack personal organization application for capturing and managing tasks, reminders, notes, and saved links in one centralized platform.',
 };
