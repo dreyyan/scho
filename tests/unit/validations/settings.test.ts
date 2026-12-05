@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { accountInformationSchema } from '@/validations/settings';
 import { validSettingsData, invalidSettingsData } from '../../fixtures/settings';
+import { accountInformationSchema } from '@/validations/settings';
 
 describe('Account Information Validation', () => {
   it('accepts valid account information update data', () => {

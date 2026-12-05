@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { loginSchema, registerSchema } from '@/validations/auth';
 import { validRegistrationData, validLoginData, invalidAuthData } from '../../fixtures/auth';
+import { loginSchema, registerSchema } from '@/validations/auth';
 
 describe('Registration Validation', () => {
   it('accepts valid registration credentials', () => {
