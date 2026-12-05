@@ -1,5 +1,5 @@
-import type { StatCardData } from '@/types/dashboard';
 import { CheckCircle2, CheckSquare2, Inbox } from 'lucide-react';
+import type { StatCardData } from '@/types/dashboard';
 
 const UPCOMING_TASKS_LIMIT = 3;
 const DASHBOARD_API_URL = '/api/dashboard';
