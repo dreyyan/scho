@@ -34,6 +34,8 @@ export default function InputField({
   const [showPassword, setShowPassword] = useState(false);
 
   const isPassword = type === 'password';
+  const errorId = `${id}-error`;
+  const describedByIds = [describedBy, error && errorId].filter(Boolean).join(' ') || undefined;
 
   return (
     <div className='flex flex-col'>
@@ -54,7 +56,7 @@ export default function InputField({
           name={name}
           type={isPassword && showPassword ? 'text' : type}
           placeholder={placeholder}
-          aria-describedby={describedBy}
+          aria-describedby={describedByIds}
           aria-invalid={!!error}
           value={value}
           onChange={onChange}
@@ -90,7 +92,7 @@ export default function InputField({
         )}
       </div>
       {error && (
-        <p id={`${id}-error`} role='alert' className='mt-1 text-xs text-red-600'>
+        <p id={errorId} role='alert' className='mt-1 text-xs text-red-600'>
           {error}
         </p>
       )}
