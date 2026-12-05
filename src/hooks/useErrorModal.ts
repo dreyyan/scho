@@ -1,6 +1,7 @@
 'use client';
 
 import useModal from './useModal';
+
 import { logger } from '@/lib/logger';
 import { getErrorMessage } from '@/lib/utils/error';
 

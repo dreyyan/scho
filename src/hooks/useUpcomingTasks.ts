@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react';
 
 import * as dashboardApi from '@/lib/api-client/dashboard';
 import * as taskApi from '@/lib/api-client/task';
-import { getErrorMessage } from '@/lib/utils/error';
 import { logger } from '@/lib/logger';
+import { getErrorMessage } from '@/lib/utils/error';
+
 import type { TaskResponse } from '@/types/task';
 
 /**

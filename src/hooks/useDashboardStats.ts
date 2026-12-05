@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from 'react';
 
+import * as dashboardApi from '@/lib/api-client/dashboard';
 import { logger } from '@/lib/logger';
 import { getErrorMessage } from '@/lib/utils/error';
-import * as dashboardApi from '@/lib/api-client/dashboard';
+
 import type { DashboardStats } from '@/types/dashboard';
 
 /**
