@@ -128,7 +128,7 @@ Ensure the following are installed:
 - [x] Settings
 - [x] Dashboard & Polishing
 - [x] Finalize Software Project Plan
-- [ ] Deployment
+- [x] Deployment
 
 ## Links
 
