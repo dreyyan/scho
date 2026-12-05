@@ -1,17 +1,17 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { Loader2 } from 'lucide-react';
+
+import AccountInformationForm from '@/components/form/settings/AccountInformationForm';
+import EmptyState from '@/components/ui/EmptyState';
+import ChangePasswordForm from '@/components/form/settings/ChangePasswordForm';
 
 import useErrorModal from '@/hooks/useErrorModal';
 import useModal from '@/hooks/useModal';
 import useAccountInformation from '@/hooks/useAccountInformation';
 
-import AccountInformationForm from '@/components/form/settings/AccountInformationForm';
-import EmptyState from '@/components/ui/EmptyState';
-
 import { AccountInformationFormData, ChangePasswordFormData } from '@/types/settings';
-import { Loader2 } from 'lucide-react';
-import ChangePasswordForm from '@/components/form/settings/ChangePasswordForm';
 import { changePassword } from '@/lib/api-client/settings';
 
 export default function Settings() {
