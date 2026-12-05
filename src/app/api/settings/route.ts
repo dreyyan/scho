@@ -1,11 +1,12 @@
 import { z } from 'zod';
 import { NextResponse } from 'next/server';
+import { Prisma } from '@/generated/prisma/client';
+
+import { logger } from '@/lib/logger';
+import { requireUserId } from '@/lib/auth/require-user-id';
 
 import { fetchAccountInformation, updateAccountInformation } from '@/server/settings';
-import { requireUserId } from '@/lib/auth/require-user-id';
-import { logger } from '@/lib/logger';
 import { accountInformationSchema } from '@/validations/settings';
-import { Prisma } from '@/generated/prisma/client';
 
 /**
  ** GET — Retrieve the user's account information.

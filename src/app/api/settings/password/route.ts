@@ -1,10 +1,11 @@
 import { z } from 'zod';
 import { NextResponse } from 'next/server';
 
-import { requireUserId } from '@/lib/auth/require-user-id';
 import { logger } from '@/lib/logger';
-import { changePasswordSchema } from '@/validations/settings';
+import { requireUserId } from '@/lib/auth/require-user-id';
+
 import { changePassword } from '@/server/settings';
+import { changePasswordSchema } from '@/validations/settings';
 
 /**
  ** PATCH — Update the user's password.

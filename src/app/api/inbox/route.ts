@@ -1,10 +1,11 @@
 import { z } from 'zod';
 import { NextResponse } from 'next/server';
 
-import { createInboxItemSchema } from '@/validations/inbox';
 import { logger } from '@/lib/logger';
 import { requireUserId } from '@/lib/auth/require-user-id';
+
 import { createInboxItem, listInboxItems } from '@/server/inbox';
+import { createInboxItemSchema } from '@/validations/inbox';
 
 /**
  ** GET — Retrieve the user's inbox items.

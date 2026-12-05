@@ -2,10 +2,10 @@ import { z } from 'zod';
 import { NextResponse } from 'next/server';
 
 import { logger } from '@/lib/logger';
-
-import { updateTaskSchema } from '@/validations/task';
 import { requireUserId } from '@/lib/auth/require-user-id';
+
 import { deleteTask, updateTask } from '@/server/task';
+import { updateTaskSchema } from '@/validations/task';
 
 /**
  ** PATCH — Update an existing task.

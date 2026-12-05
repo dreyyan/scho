@@ -2,10 +2,10 @@ import { z } from 'zod';
 import { NextResponse } from 'next/server';
 
 import { logger } from '@/lib/logger';
-
-import { updateInboxItemSchema } from '@/validations/inbox';
 import { requireUserId } from '@/lib/auth/require-user-id';
+
 import { deleteInboxItem, updateInboxItem } from '@/server/inbox';
+import { updateInboxItemSchema } from '@/validations/inbox';
 
 /**
  ** PATCH — Update an existing inbox item.

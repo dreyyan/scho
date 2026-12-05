@@ -2,8 +2,8 @@ import { z } from 'zod';
 import { NextResponse } from 'next/server';
 
 import { logger } from '@/lib/logger';
-
 import { requireUserId } from '@/lib/auth/require-user-id';
+
 import { convertInboxItem } from '@/server/inbox';
 import { createTaskSchema } from '@/validations/task';
 
