@@ -114,7 +114,7 @@ test.describe('Dashboard', () => {
         // A negated timestamp gives each newer task an EARLIER deadline, so this test's task
         // always sorts to the top, even while other workers create tasks in parallel.
         const deadline = new Date(-Date.now()).toISOString();
-        task = await createTask(request, `Up next task ${Date.now()}`, deadline);
+        task = await createTask(request, `Up next task ${crypto.randomUUID()}`, deadline);
 
         // The parent beforeEach loaded the dashboard before this task existed.
         await page.reload();
