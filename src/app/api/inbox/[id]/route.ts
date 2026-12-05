@@ -65,7 +65,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     );
   } catch (err: unknown) {
     // Log unexpected inbox item update errors.
-    logger.error('Inbox item update failed: ', err);
+    logger.error('Failed to update inbox item', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }
@@ -102,7 +102,7 @@ export async function DELETE(_request: Request, { params }: { params: Promise<{ 
     return NextResponse.json({ message: 'Inbox item deleted successfully.' }, { status: 200 });
   } catch (err: unknown) {
     // Log unexpected inbox item deletion errors.
-    logger.error('Inbox item deletion failed: ', err);
+    logger.error('Failed to delete inbox item', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

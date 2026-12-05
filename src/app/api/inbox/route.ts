@@ -29,7 +29,7 @@ export async function GET() {
     );
   } catch (err: unknown) {
     // Log unexpected inbox item retrieving errors.
-    logger.error('Retrieving inbox items failed: ', err);
+    logger.error('Failed to retrieve inbox items', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }
@@ -81,7 +81,7 @@ export async function POST(request: Request) {
     );
   } catch (err: unknown) {
     // Log unexpected inbox item creation errors.
-    logger.error('Inbox item creation failed: ', err);
+    logger.error('Failed to create inbox item', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

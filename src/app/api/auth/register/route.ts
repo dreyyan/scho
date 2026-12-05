@@ -73,7 +73,7 @@ export async function POST(request: Request) {
     }
 
     // Log unexpected registration errors.
-    logger.error('Registration failed: ', err);
+    logger.error('Failed to register user', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

@@ -54,7 +54,7 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ message: 'Password changed successfully.' }, { status: 200 });
   } catch (err: unknown) {
     // Log unexpected change password errors.
-    logger.error('Change password failed: ', err);
+    logger.error('Failed to change password', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

@@ -65,7 +65,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     );
   } catch (err: unknown) {
     // Log unexpected inbox item conversion errors.
-    logger.error('Inbox item conversion failed: ', err);
+    logger.error('Failed to convert inbox item', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

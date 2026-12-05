@@ -29,7 +29,7 @@ export async function GET() {
     );
   } catch (err: unknown) {
     // Log unexpected task retrieving errors.
-    logger.error('Retrieving tasks failed: ', err);
+    logger.error('Failed to retrieve tasks', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }
@@ -81,7 +81,7 @@ export async function POST(request: Request) {
     );
   } catch (err: unknown) {
     // Log unexpected task creation errors.
-    logger.error('Task creation failed: ', err);
+    logger.error('Failed to create task', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

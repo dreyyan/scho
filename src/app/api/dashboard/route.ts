@@ -27,7 +27,7 @@ export async function GET() {
     );
   } catch (err: unknown) {
     // Log unexpected dashboard statistics errors.
-    logger.error('Retrieving dashboard statistics failed: ', err);
+    logger.error('Failed to retrieve dashboard statistics', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

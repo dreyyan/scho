@@ -39,7 +39,7 @@ export async function GET() {
     );
   } catch (err: unknown) {
     // Log unexpected account information retrieving errors.
-    logger.error('Retrieving account information failed: ', err);
+    logger.error('Failed to retrieve account information', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }
@@ -101,7 +101,7 @@ export async function PATCH(request: Request) {
     }
 
     // Log unexpected account information update errors.
-    logger.error('Account information update failed: ', err);
+    logger.error('Failed to update account information', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }
