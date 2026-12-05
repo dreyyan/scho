@@ -1,5 +1,7 @@
 import { LoaderCircle } from 'lucide-react';
-import ProgressBar from '../ProgressBar';
+
+import ProgressBar from '@/components/ui/ProgressBar';
+
 import { getCompletionPercent } from '@/lib/utils/task';
 
 interface TaskProgressProps {

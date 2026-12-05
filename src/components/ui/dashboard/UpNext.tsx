@@ -1,11 +1,12 @@
 import { CheckCircle2, Loader2, CalendarArrowUp } from 'lucide-react';
 
-import Item from '../Item';
-import EmptyState from '../EmptyState';
+import Item from '@/components/ui/Item';
+import EmptyState from '@/components/ui/EmptyState';
 
 import useUpcomingTasks from '@/hooks/useUpcomingTasks';
 import useErrorModal from '@/hooks/useErrorModal';
 import useModal from '@/hooks/useModal';
+
 import { logger } from '@/lib/logger';
 
 interface UpNextProps {
