@@ -1,11 +1,13 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import * as argon2 from 'argon2';
+
 import { prisma } from '@/lib/prisma';
+
+import { POST } from '@/app/api/auth/login/route';
 
 import { invalidAuthData, validLoginData } from '../../../fixtures/auth';
 import { malformedJSON } from '../../../fixtures/common';
 
-import { POST } from '@/app/api/auth/login/route';
 import { generateRandomEmail } from '../../../helpers/generateRandomEmail';
 
 const PORT = process.env.PORT ?? 3001;

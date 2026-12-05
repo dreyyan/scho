@@ -1,15 +1,19 @@
 import { afterAll, beforeEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import * as argon2 from 'argon2';
+
 import { Session } from 'next-auth';
-import { prisma } from '@/lib/prisma';
 import { auth } from '@/auth';
 
+import { prisma } from '@/lib/prisma';
+
 import { GET, PATCH } from '@/app/api/settings/route';
+
 import { validLoginData } from '../../../fixtures/auth';
-import { generateRandomEmail } from '../../../helpers/generateRandomEmail';
-import { SETTINGS_API_URL } from '@/lib/constants/settings';
-import { invalidSettingsData, validSettingsData } from '../../../fixtures/settings';
 import { malformedJSON } from '../../../fixtures/common';
+import { invalidSettingsData, validSettingsData } from '../../../fixtures/settings';
+import { SETTINGS_API_URL } from '@/lib/constants/settings';
+
+import { generateRandomEmail } from '../../../helpers/generateRandomEmail';
 
 const PORT = process.env.PORT ?? 3001;
 const SETTINGS_URL = `http://localhost:${PORT}${SETTINGS_API_URL}`;

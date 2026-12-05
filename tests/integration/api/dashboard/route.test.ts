@@ -1,14 +1,17 @@
 import { afterAll, beforeEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import * as argon2 from 'argon2';
+
 import { Session } from 'next-auth';
-import { prisma } from '@/lib/prisma';
 import { auth } from '@/auth';
 
-import { validLoginData } from '../../../fixtures/auth';
+import { prisma } from '@/lib/prisma';
 
 import { GET } from '@/app/api/dashboard/route';
-import { generateRandomEmail } from '../../../helpers/generateRandomEmail';
+
+import { validLoginData } from '../../../fixtures/auth';
 import { DASHBOARD_API_URL } from '@/lib/constants/dashboard';
+
+import { generateRandomEmail } from '../../../helpers/generateRandomEmail';
 
 const testLoginData = {
   ...validLoginData,
