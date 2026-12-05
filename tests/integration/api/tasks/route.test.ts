@@ -1,21 +1,24 @@
 import { afterAll, beforeEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import * as argon2 from 'argon2';
+
 import { Session } from 'next-auth';
-import { prisma } from '@/lib/prisma';
 import { auth } from '@/auth';
 
+import { prisma } from '@/lib/prisma';
+
+import { GET, POST } from '@/app/api/tasks/route';
+import { PATCH, DELETE } from '@/app/api/tasks/[id]/route';
+
+import { validLoginData } from '../../../fixtures/auth';
+import { malformedJSON } from '../../../fixtures/common';
 import {
   invalidTaskCreationData,
   validTaskCreationData,
   validTaskUpdateData,
 } from '../../../fixtures/task';
-import { validLoginData } from '../../../fixtures/auth';
-import { malformedJSON } from '../../../fixtures/common';
-
-import { GET, POST } from '@/app/api/tasks/route';
-import { PATCH, DELETE } from '@/app/api/tasks/[id]/route';
-import { generateRandomEmail } from '../../../helpers/generateRandomEmail';
 import { TASKS_API_URL } from '@/lib/constants/task';
+
+import { generateRandomEmail } from '../../../helpers/generateRandomEmail';
 
 const PORT = process.env.PORT ?? 3001;
 const TASK_URL = `http://localhost:${PORT}${TASKS_API_URL}`;

@@ -1,10 +1,11 @@
 import { z } from 'zod';
 import { NextResponse } from 'next/server';
 
-import { requireUserId } from '@/lib/auth/require-user-id';
 import { logger } from '@/lib/logger';
-import { changePasswordSchema } from '@/validations/settings';
+import { requireUserId } from '@/lib/auth/require-user-id';
+
 import { changePassword } from '@/server/settings';
+import { changePasswordSchema } from '@/validations/settings';
 
 /**
  ** PATCH — Update the user's password.
@@ -54,7 +55,7 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ message: 'Password changed successfully.' }, { status: 200 });
   } catch (err: unknown) {
     // Log unexpected change password errors.
-    logger.error('Change password failed: ', err);
+    logger.error('Failed to change password', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

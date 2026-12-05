@@ -1,6 +1,7 @@
 import { auth } from '@/auth';
 import { NextResponse } from 'next/server';
-import { logger } from '../logger';
+
+import { logger } from '@/lib/logger';
 
 /**
  * Requires an authenticated user.

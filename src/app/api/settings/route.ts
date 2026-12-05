@@ -1,11 +1,12 @@
 import { z } from 'zod';
 import { NextResponse } from 'next/server';
+import { Prisma } from '@/generated/prisma/client';
+
+import { logger } from '@/lib/logger';
+import { requireUserId } from '@/lib/auth/require-user-id';
 
 import { fetchAccountInformation, updateAccountInformation } from '@/server/settings';
-import { requireUserId } from '@/lib/auth/require-user-id';
-import { logger } from '@/lib/logger';
 import { accountInformationSchema } from '@/validations/settings';
-import { Prisma } from '@/generated/prisma/client';
 
 /**
  ** GET — Retrieve the user's account information.
@@ -39,7 +40,7 @@ export async function GET() {
     );
   } catch (err: unknown) {
     // Log unexpected account information retrieving errors.
-    logger.error('Retrieving account information failed: ', err);
+    logger.error('Failed to retrieve account information', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }
@@ -101,7 +102,7 @@ export async function PATCH(request: Request) {
     }
 
     // Log unexpected account information update errors.
-    logger.error('Account information update failed: ', err);
+    logger.error('Failed to update account information', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

@@ -1,6 +1,6 @@
 import { File, Link, X, Check, SquarePen, ArrowRightLeft } from 'lucide-react';
-import { ItemProps } from '@/types/item';
 import { formatDeadline } from '@/lib/utils/date';
+import { ItemProps } from '@/types/item';
 
 export default function Item(props: ItemProps) {
   const isCompleted = props.category === 'Task' && props.isChecked;

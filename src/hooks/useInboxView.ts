@@ -1,9 +1,11 @@
 'use client';
 
+import { useState } from 'react';
+
 import { SORT_OPTIONS, TYPE_OPTIONS, INBOX_PER_PAGE } from '@/lib/constants/inbox';
 import { getVisibleInboxItems, paginate } from '@/lib/utils/inbox';
+
 import type { InboxItemResponse, InboxItemSort, InboxItemType } from '@/types/inbox';
-import { useState } from 'react';
 
 /**
  * Provides access to Inbox view operations.

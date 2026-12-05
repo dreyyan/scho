@@ -1,7 +1,8 @@
 import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
-import { loginSchema } from './validations/auth';
+
 import { verifyCredentials } from './lib/auth/verify-credentials';
+import { loginSchema } from './validations/auth';
 
 /**
  * Configure NextAuth to authenticate users using validated credentials and

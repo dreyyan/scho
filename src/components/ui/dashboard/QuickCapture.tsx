@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { Target } from 'lucide-react';
 
+import Button from '@/components/ui/Button';
+import InputField from '@/components/ui/InputField';
+
 import useErrorModal from '@/hooks/useErrorModal';
 import useModal from '@/hooks/useModal';
 
-import InputField from '../InputField';
-import Button from '../Button';
-
-import * as inboxItemApi from '@/lib/api-client/inbox';
 import { logger } from '@/lib/logger';
+import * as inboxItemApi from '@/lib/api-client/inbox';
 import { InboxItemFormData } from '@/types/inbox';
 
 interface QuickCaptureProps {

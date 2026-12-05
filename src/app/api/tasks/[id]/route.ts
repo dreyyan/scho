@@ -2,10 +2,10 @@ import { z } from 'zod';
 import { NextResponse } from 'next/server';
 
 import { logger } from '@/lib/logger';
-
-import { updateTaskSchema } from '@/validations/task';
 import { requireUserId } from '@/lib/auth/require-user-id';
+
 import { deleteTask, updateTask } from '@/server/task';
+import { updateTaskSchema } from '@/validations/task';
 
 /**
  ** PATCH — Update an existing task.
@@ -65,7 +65,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     );
   } catch (err: unknown) {
     // Log unexpected task update errors.
-    logger.error('Task update failed: ', err);
+    logger.error('Failed to update task', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }
@@ -102,7 +102,7 @@ export async function DELETE(_request: Request, { params }: { params: Promise<{ 
     return NextResponse.json({ message: 'Task deleted successfully.' }, { status: 200 });
   } catch (err: unknown) {
     // Log unexpected task deletion errors.
-    logger.error('Task deletion failed: ', err);
+    logger.error('Failed to delete task', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

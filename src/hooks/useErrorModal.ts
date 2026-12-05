@@ -1,7 +1,9 @@
 'use client';
 
-import { getErrorMessage } from '@/lib/utils/error';
 import useModal from './useModal';
+
+import { logger } from '@/lib/logger';
+import { getErrorMessage } from '@/lib/utils/error';
 
 /**
  * Provides a function to show an error modal with the error's message, a 'Got it' button,
@@ -19,6 +21,8 @@ export default function useErrorModal() {
    */
   const showErrorModal = (title: string, err: unknown, onRetry?: () => void) => {
     const errMsg = getErrorMessage(err);
+
+    logger.error(errMsg);
 
     openModal({
       variant: 'error',

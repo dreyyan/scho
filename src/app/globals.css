@@ -13,6 +13,7 @@
 }
 
 @layer components {
+  /* UI */
   .form {
     @apply w-full max-w-sm
     px-6 py-8
@@ -33,29 +34,28 @@
     rounded-md;
   }
 
+  /* Layout */
   .card-header {
     @apply flex items-center gap-x-2 pl-0.5 lg:pl-1;
-  }
-
-  .separator {
-    @apply text-gray-500;
   }
 
   .stack {
     @apply space-y-2 sm:space-y-3 md:space-y-4;
   }
 
-  .link {
-    @apply text-sm text-gray-500
-    hover:underline;
-  }
-
+  /* Icon */
   .icon {
     @apply size-5 sm:size-6 shrink-0;
   }
 
   .icon-small {
     @apply size-4 sm:size-4.5 shrink-0;
+  }
+
+  /* Text */
+  .link {
+    @apply text-sm text-gray-500
+    hover:underline;
   }
 
   .text-caption {
@@ -66,6 +66,7 @@
     @apply text-3xl lg:text-4xl font-bold;
   }
 
+  /* Item */
   .item-title {
     @apply text-sm sm:text-base font-semibold text-gray-800 truncate;
   }

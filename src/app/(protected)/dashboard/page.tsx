@@ -2,13 +2,14 @@
 
 import { Loader2 } from 'lucide-react';
 
-import useDashboardStats from '@/hooks/useDashboardStats';
-import UpNext from '@/components/ui/dashboard/UpNext';
+import EmptyState from '@/components/ui/EmptyState';
+import QuickActions from '@/components/ui/dashboard/QuickActions';
 import QuickCapture from '@/components/ui/dashboard/QuickCapture';
 import StatCard from '@/components/ui/dashboard/StatCard';
-import EmptyState from '@/components/ui/EmptyState';
 import TaskProgress from '@/components/ui/dashboard/TaskProgress';
-import QuickActions from '@/components/ui/dashboard/QuickActions';
+import UpNext from '@/components/ui/dashboard/UpNext';
+
+import useDashboardStats from '@/hooks/useDashboardStats';
 
 import { STAT_CARDS_DATA } from '@/lib/constants/dashboard';
 
@@ -40,7 +41,7 @@ export default function Dashboard() {
     <div className='stack'>
       <h1>Dashboard</h1>
       <div className='grid grid-cols-1 xl:grid-cols-2 gap-x-8 gap-y-2 sm:gap-y-3 md:gap-y-4'>
-        {/* Left Section */}
+        {/* Left section */}
         <div className='stack'>
           <div className='grid grid-cols-3 gap-2 sm:gap-3 md:gap-4'>
             {STAT_CARDS_DATA.map((statCard) => (
@@ -56,7 +57,8 @@ export default function Dashboard() {
           <QuickCapture onCapture={incrementInboxItems} />
           <UpNext onToggle={updateTaskCompletion} />
         </div>
-        {/* Right Section */}
+
+        {/* Right section */}
         <div className='stack'>
           <TaskProgress tasksCompleted={stats.completedTasks} totalTasks={totalTasks} />
           <QuickActions />

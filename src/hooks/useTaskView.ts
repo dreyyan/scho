@@ -1,9 +1,11 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+
 import { FILTER_OPTIONS, SORT_OPTIONS, STATUS_OPTIONS, TASKS_PER_PAGE } from '@/lib/constants/task';
 import { getVisibleTasks, paginate } from '@/lib/utils/task';
+
 import type { TaskFilter, TaskResponse, TaskSort, TaskStatus } from '@/types/task';
-import { useEffect, useState } from 'react';
 
 /**
  * Provides access to Task view operations.

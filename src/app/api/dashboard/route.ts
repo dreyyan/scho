@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 
 import { logger } from '@/lib/logger';
 import { requireUserId } from '@/lib/auth/require-user-id';
+
 import { getDashboardStats } from '@/server/dashboard';
 
 /**
@@ -27,7 +28,7 @@ export async function GET() {
     );
   } catch (err: unknown) {
     // Log unexpected dashboard statistics errors.
-    logger.error('Retrieving dashboard statistics failed: ', err);
+    logger.error('Failed to retrieve dashboard statistics', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

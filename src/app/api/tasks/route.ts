@@ -1,10 +1,11 @@
 import { z } from 'zod';
 import { NextResponse } from 'next/server';
 
-import { createTaskSchema } from '@/validations/task';
 import { logger } from '@/lib/logger';
 import { requireUserId } from '@/lib/auth/require-user-id';
+
 import { createTask, listTasks } from '@/server/task';
+import { createTaskSchema } from '@/validations/task';
 
 /**
  ** GET — Retrieve the user's tasks.
@@ -29,7 +30,7 @@ export async function GET() {
     );
   } catch (err: unknown) {
     // Log unexpected task retrieving errors.
-    logger.error('Retrieving tasks failed: ', err);
+    logger.error('Failed to retrieve tasks', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }
@@ -81,7 +82,7 @@ export async function POST(request: Request) {
     );
   } catch (err: unknown) {
     // Log unexpected task creation errors.
-    logger.error('Task creation failed: ', err);
+    logger.error('Failed to create task', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

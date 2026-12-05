@@ -1,6 +1,6 @@
+import z from 'zod';
 import { SORT_OPTIONS, TYPE_OPTIONS } from '@/lib/constants/inbox';
 import { createInboxItemSchema, updateInboxItemSchema } from '@/validations/inbox';
-import z from 'zod';
 
 /**
  * Represents the InboxItem form's input data.

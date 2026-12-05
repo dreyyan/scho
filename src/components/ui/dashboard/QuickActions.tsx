@@ -1,6 +1,7 @@
 import { Inbox, Plus, Zap } from 'lucide-react';
-import { buttonStyles } from '../Button';
 import Link from 'next/link';
+
+import { buttonStyles } from '@/components/ui/Button';
 
 export default function QuickActions() {
   return (

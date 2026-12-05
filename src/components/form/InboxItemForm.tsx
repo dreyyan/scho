@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import InputField from '../ui/InputField';
+import z from 'zod';
+
+import InputField from '@/components/ui/InputField';
+
 import { InboxItemFormData, InboxItemFormErrors } from '@/types/inbox';
 import { createInboxItemSchema } from '@/validations/inbox';
-import z from 'zod';
 
 interface InboxItemFormProps {
   initialValues?: InboxItemFormData;

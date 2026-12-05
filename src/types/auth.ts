@@ -1,5 +1,5 @@
-import { loginSchema, registerSchema } from '@/validations/auth';
 import z from 'zod';
+import { loginSchema, registerSchema } from '@/validations/auth';
 
 /**
  * Represents the registration form's input data.

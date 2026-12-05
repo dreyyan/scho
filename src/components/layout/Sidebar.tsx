@@ -1,7 +1,7 @@
 'use client';
 
+import SidebarItem from '@/components/layout/SidebarItem';
 import { NAV_LINKS } from '@/lib/constants/navigation';
-import SidebarItem from './SidebarItem';
 
 export default function Sidebar() {
   return (

@@ -1,5 +1,5 @@
-import { formatDeadline, toDateTimeLocal } from '@/lib/utils/date';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import {
   invalidDeadline,
   ISODateCST,
@@ -9,6 +9,8 @@ import {
   NOW,
 } from '../../fixtures/date';
 import { MINUTE, HOUR, DAY, SECOND } from '@/lib/constants/date';
+
+import { formatDeadline, toDateTimeLocal } from '@/lib/utils/date';
 
 describe('formatDeadline()', () => {
   // Create deadlines based on the date.

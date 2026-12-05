@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import type { TaskResponse, TaskViewOptions } from '@/types/task';
+
 import { NOW } from '../../fixtures/date';
+
 import { getCompletionPercent, getVisibleTasks, paginate } from '@/lib/utils/task';
+
+import type { TaskResponse, TaskViewOptions } from '@/types/task';
 
 const defaultTaskViewOptions: TaskViewOptions = {
   search: '',

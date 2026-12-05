@@ -1,10 +1,12 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+
 import * as settingsApi from '@/lib/api-client/settings';
 import { logger } from '@/lib/logger';
 import { getErrorMessage } from '@/lib/utils/error';
+
 import type { AccountInformationFormData, AccountInformationResponse } from '@/types/settings';
-import { useEffect, useState } from 'react';
 
 /**
  * Provides access to the user's account information operations.

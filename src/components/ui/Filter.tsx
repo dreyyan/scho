@@ -1,7 +1,7 @@
 'use client';
 
-import * as Select from '@radix-ui/react-select';
 import { Check, ChevronDown } from 'lucide-react';
+import * as Select from '@radix-ui/react-select';
 
 export interface FilterProps<T extends string> {
   value: T;

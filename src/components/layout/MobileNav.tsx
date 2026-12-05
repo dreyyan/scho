@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+
 import { NAV_LINKS } from '@/lib/constants/navigation';
 
 const MOBILE_NAV_ITEM_STYLES = {

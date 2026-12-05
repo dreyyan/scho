@@ -3,6 +3,7 @@
 import { createContext, useState, type ReactNode } from 'react';
 
 import Modal from '@/components/ui/Modal';
+
 import type { ModalOptions } from '@/types/modal';
 
 export interface ModalContextType {

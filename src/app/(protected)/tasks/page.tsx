@@ -10,14 +10,13 @@ import Toolbar from '@/components/ui/Toolbar';
 import TaskForm from '@/components/form/TaskForm';
 import TaskList from '@/components/tasks/TaskList';
 
-import useModal from '@/hooks/useModal';
 import useErrorModal from '@/hooks/useErrorModal';
+import useModal from '@/hooks/useModal';
 import useTasks from '@/hooks/useTasks';
 import useTaskView from '@/hooks/useTaskView';
 
-import { logger } from '@/lib/logger';
-import { FILTER_OPTIONS, SORT_OPTIONS, STATUS_OPTIONS } from '@/lib/constants/task';
 import { TaskFormData, UpdateTaskFormData } from '@/types/task';
+import { FILTER_OPTIONS, SORT_OPTIONS, STATUS_OPTIONS } from '@/lib/constants/task';
 
 export default function Tasks() {
   const { openModal, closeModal, updateModal } = useModal();
@@ -72,7 +71,6 @@ export default function Tasks() {
         },
       });
     } catch (err: unknown) {
-      logger.error('Failed to add task: ', err);
       showErrorModal('Failed to add task', err, () => handleAddTask(data));
     } finally {
       isSubmittingRef.current = false;
@@ -107,7 +105,6 @@ export default function Tasks() {
         },
       });
     } catch (err: unknown) {
-      logger.error('Failed to edit task: ', err);
       showErrorModal('Failed to edit task', err, () => handleEditTask(id, data));
     } finally {
       isSubmittingRef.current = false;
@@ -118,7 +115,6 @@ export default function Tasks() {
     try {
       await toggleTask(id, checked);
     } catch (err: unknown) {
-      logger.error('Failed to update task completion: ', err);
       showErrorModal('Failed to update task completion', err, () => {
         closeModal();
         handleCheckedChange(id, checked);
@@ -144,7 +140,6 @@ export default function Tasks() {
 
       closeModal();
     } catch (err: unknown) {
-      console.error('Failed to delete task: ', err);
       showErrorModal('Failed to delete task', err, () => handleDeleteTask(id));
     } finally {
       isSubmittingRef.current = false;

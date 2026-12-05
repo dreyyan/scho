@@ -2,10 +2,10 @@ import z from 'zod';
 import * as argon2 from 'argon2';
 import { NextResponse } from 'next/server';
 
-import { Prisma } from '@/generated/prisma/client';
 import { prisma } from '@/lib/prisma';
 import { logger } from '@/lib/logger';
 
+import { Prisma } from '@/generated/prisma/client';
 import { registerSchema } from '@/validations/auth';
 
 /**
@@ -73,7 +73,7 @@ export async function POST(request: Request) {
     }
 
     // Log unexpected registration errors.
-    logger.error('Registration failed: ', err);
+    logger.error('Failed to register user', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

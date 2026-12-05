@@ -1,9 +1,11 @@
-import { NextResponse } from 'next/server';
-import { loginSchema } from '@/validations/auth';
-import { logger } from '@/lib/logger';
 import z from 'zod';
 import * as argon2 from 'argon2';
+import { NextResponse } from 'next/server';
+
 import { prisma } from '@/lib/prisma';
+import { logger } from '@/lib/logger';
+
+import { loginSchema } from '@/validations/auth';
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -52,7 +54,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: 'Login successful.' }, { status: 200 });
   } catch (err: unknown) {
     // Log unexpected login errors.
-    logger.error('Login failed: ', err);
+    logger.error('Failed to login user', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

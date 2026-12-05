@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
+
 import { prisma } from '@/lib/prisma';
 
-import { malformedJSON } from '../../../fixtures/common';
-import { invalidAuthData, validRegistrationData } from '../../../fixtures/auth';
-
 import { POST } from '@/app/api/auth/register/route';
+
+import { invalidAuthData, validRegistrationData } from '../../../fixtures/auth';
+import { malformedJSON } from '../../../fixtures/common';
+
 import { generateRandomEmail } from '../../../helpers/generateRandomEmail';
 
 const PORT = process.env.PORT ?? '3001';

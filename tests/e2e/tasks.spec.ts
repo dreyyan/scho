@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
+
+import { TASKS_API_URL } from '@/lib/constants/task';
 import { validTaskCreationData } from '../fixtures/task';
+
 import { getTaskForm } from '../helpers/task/getTaskForm';
 import { createTask } from '../helpers/task/createTask';
-import { TASKS_API_URL } from '@/lib/constants/task';
 
 test.describe('Tasks', () => {
   const errors = [

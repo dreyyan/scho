@@ -1,12 +1,14 @@
 import 'server-only';
 
-import { prisma } from '@/lib/prisma';
-import { INBOX_ITEM_SELECT } from '@/lib/selects/inbox';
-import { InboxItemFormData, UpdateInboxItemFormData } from '@/types/inbox';
 import { Prisma } from '@/generated/prisma/client';
+
+import { prisma } from '@/lib/prisma';
 import { getInboxItemType } from '@/lib/utils/inbox';
-import { TaskFormData } from '@/types/task';
+import { INBOX_ITEM_SELECT } from '@/lib/selects/inbox';
 import { TASK_SELECT, TaskRecord } from '@/lib/selects/task';
+
+import { InboxItemFormData, UpdateInboxItemFormData } from '@/types/inbox';
+import { TaskFormData } from '@/types/task';
 
 /**
  * Retrieve the user's inbox item from the database.

@@ -1,6 +1,4 @@
-import type { TaskResponse } from '@/types/task';
-import type { TaskViewOptions } from '@/types/task';
-
+import type { TaskResponse, TaskViewOptions } from '@/types/task';
 /**
  * Retrieves the tasks matching the search, filter, and sort.
  *

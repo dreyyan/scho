@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 
 import { logger } from '@/lib/logger';
 import { requireUserId } from '@/lib/auth/require-user-id';
+
 import { listUpcomingTasks } from '@/server/task';
 
 /**
@@ -27,7 +28,7 @@ export async function GET() {
     );
   } catch (err: unknown) {
     // Log unexpected upcoming tasks retrieval errors.
-    logger.error('Retrieving upcoming tasks failed: ', err);
+    logger.error('Failed to retrieve upcoming tasks', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
   }

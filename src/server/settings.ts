@@ -1,9 +1,10 @@
 import 'server-only';
 
-import { prisma } from '@/lib/prisma';
 import * as argon2 from 'argon2';
 
+import { prisma } from '@/lib/prisma';
 import { ACCOUNT_INFORMATION_SELECT } from '@/lib/selects/settings';
+
 import { AccountInformationFormData, ChangePasswordFormData } from '@/types/settings';
 
 /**

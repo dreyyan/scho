@@ -1,7 +1,8 @@
 'use client';
 
-import { Eye, EyeOff } from 'lucide-react';
 import React, { useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
+
 interface InputFieldProps {
   id: string;
   name: string;
@@ -10,6 +11,7 @@ interface InputFieldProps {
   type: 'text' | 'email' | 'password' | 'date' | 'datetime-local';
   placeholder?: string;
   'aria-describedby'?: string;
+  autoComplete?: string;
   value: string;
   onChange: React.ChangeEventHandler<HTMLInputElement>;
   required: boolean;
@@ -24,6 +26,7 @@ export default function InputField({
   type,
   placeholder,
   'aria-describedby': describedBy,
+  autoComplete,
   value,
   onChange,
   required,
@@ -32,6 +35,8 @@ export default function InputField({
   const [showPassword, setShowPassword] = useState(false);
 
   const isPassword = type === 'password';
+  const errorId = `${id}-error`;
+  const describedByIds = [describedBy, error && errorId].filter(Boolean).join(' ') || undefined;
 
   return (
     <div className='flex flex-col'>
@@ -40,7 +45,9 @@ export default function InputField({
           <label htmlFor={id} className='font-semibold text-gray-700'>
             {label}
           </label>
-          <span className='text-red-700'>{required && '*'}</span>
+          <span aria-hidden='true' className='text-red-700'>
+            {required && '*'}
+          </span>
         </span>
       )}
 
@@ -50,10 +57,12 @@ export default function InputField({
           name={name}
           type={isPassword && showPassword ? 'text' : type}
           placeholder={placeholder}
-          aria-describedby={describedBy}
+          aria-describedby={describedByIds}
+          aria-invalid={!!error}
           value={value}
           onChange={onChange}
           required={required}
+          autoComplete={autoComplete}
           className='
             px-3 md:px-3.5 py-2 lg:py-2.5 w-full rounded border border-gray-300
             text-xs lg:text-sm
@@ -84,7 +93,7 @@ export default function InputField({
         )}
       </div>
       {error && (
-        <p id={`${id}-error`} className='mt-1 text-xs text-red-600'>
+        <p id={errorId} role='alert' className='mt-1 text-xs text-red-600'>
           {error}
         </p>
       )}

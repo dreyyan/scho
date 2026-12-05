@@ -1,11 +1,15 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { Session } from 'next-auth';
-import { prisma } from '@/lib/prisma';
 import { auth } from '@/auth';
 
+import { prisma } from '@/lib/prisma';
+
 import { GET } from '@/app/api/dashboard/upcoming-tasks/route';
-import { generateRandomEmail } from '../../../helpers/generateRandomEmail';
+
 import { DASHBOARD_API_URL, UPCOMING_TASKS_LIMIT } from '@/lib/constants/dashboard';
+
+import { generateRandomEmail } from '../../../helpers/generateRandomEmail';
 
 vi.mock('@/auth', () => ({ auth: vi.fn() }));
 const mockAuth = vi.mocked(auth as () => Promise<Session | null>);

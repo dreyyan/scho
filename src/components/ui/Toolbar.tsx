@@ -1,8 +1,9 @@
 import { ComponentProps } from 'react';
-import SearchBar from './SearchBar';
-import Filter, { FilterProps } from './Filter';
-import Sort, { SortProps } from './Sort';
-import Button from './Button';
+
+import Button from '@/components/ui/Button';
+import Filter, { FilterProps } from '@/components/ui/Filter';
+import SearchBar from '@/components/ui/SearchBar';
+import Sort, { SortProps } from '@/components/ui/Sort';
 
 interface ToolbarProps<F extends string, S extends string> {
   search: ComponentProps<typeof SearchBar>;

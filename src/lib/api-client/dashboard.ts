@@ -1,4 +1,3 @@
-import { throwApiError } from '@/lib/utils/api';
 import type {
   DashboardStats,
   GetDashboardStatsResponse,
@@ -6,7 +5,8 @@ import type {
 } from '@/types/dashboard';
 import type { TaskResponse } from '@/types/task';
 
-const DASHBOARD_API_URL = `/api/dashboard`;
+import { throwApiError } from '@/lib/utils/api';
+import { DASHBOARD_API_URL } from '@/lib/constants/dashboard';
 
 /**
  ** Sends a GET request to retrieve the user's dashboard statistics.

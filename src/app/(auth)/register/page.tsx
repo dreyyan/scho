@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 import useModal from '@/hooks/useModal';
 import useIsHydrated from '@/hooks/useIsHydrated';
@@ -9,8 +10,8 @@ import useIsHydrated from '@/hooks/useIsHydrated';
 import Button from '@/components/ui/Button';
 import InputField from '@/components/ui/InputField';
 import Logo from '@/components/ui/Logo';
+
 import { RegisterFormData, RegisterFormErrors } from '@/types/auth';
-import Link from 'next/link';
 
 export default function Register() {
   const { openModal, closeModal } = useModal();
@@ -110,7 +111,7 @@ export default function Register() {
         <fieldset disabled={!isHydrated} className='space-y-6'>
           <header className='mb-4'>
             <Logo />
-            <h1 className='text-gray-700'>Sign up</h1>
+            <h1>Sign up</h1>
           </header>
 
           <div className='space-y-4'>
@@ -120,6 +121,7 @@ export default function Register() {
               label='Email'
               type='email'
               placeholder='example@domain.com'
+              autoComplete='email'
               value={registerForm.email}
               onChange={handleChange}
               required
@@ -134,6 +136,8 @@ export default function Register() {
                 label='Password'
                 type='password'
                 placeholder='********'
+                aria-describedby='password-requirements'
+                autoComplete='new-password'
                 value={registerForm.password}
                 onChange={handleChange}
                 required
@@ -150,7 +154,7 @@ export default function Register() {
               label='Confirm Password'
               type='password'
               placeholder='********'
-              aria-describedby='password-requirements'
+              autoComplete='new-password'
               value={registerForm.confirmPassword}
               onChange={handleChange}
               required

@@ -1,5 +1,5 @@
-import type { TaskResponse } from '@/types/task';
 import type { LucideIcon } from 'lucide-react';
+import type { TaskResponse } from '@/types/task';
 
 /**
  * Represents the dashboard's statistics data.

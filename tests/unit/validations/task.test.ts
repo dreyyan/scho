@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createTaskSchema, updateTaskSchema } from '@/validations/task';
 import { invalidTaskCreationData, validTaskCreationData } from '../../fixtures/task';
+import { createTaskSchema, updateTaskSchema } from '@/validations/task';
 
 describe('Task Creation Validation', () => {
   it('accepts valid task creation data', () => {

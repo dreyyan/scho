@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { z } from 'zod';
 
 import Button from '@/components/ui/Button';
-import InputField from '../../ui/InputField';
+import InputField from '@/components/ui/InputField';
 
-import { ChangePasswordFormData, ChangePasswordFormErrors } from '@/types/settings';
+import type { ChangePasswordFormData, ChangePasswordFormErrors } from '@/types/settings';
 import { changePasswordSchema } from '@/validations/settings';
 
 interface ChangePasswordFormProps {

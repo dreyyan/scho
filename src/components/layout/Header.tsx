@@ -1,10 +1,11 @@
 'use client';
 
+import { Settings, LogOut } from 'lucide-react';
 import Link from 'next/link';
 import { signOut } from 'next-auth/react';
-import { Settings, LogOut } from 'lucide-react';
 
-import Logo from '../ui/Logo';
+import Logo from '@/components/ui/Logo';
+
 import useModal from '@/hooks/useModal';
 
 export default function Header() {
