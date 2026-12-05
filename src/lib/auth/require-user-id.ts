@@ -1,5 +1,6 @@
 import { auth } from '@/auth';
 import { NextResponse } from 'next/server';
+import { unstable_rethrow } from 'next/navigation';
 
 import { logger } from '@/lib/logger';
 
@@ -18,6 +19,7 @@ export async function requireUserId(): Promise<string | NextResponse> {
 
     return session.user.id;
   } catch (err: unknown) {
+    unstable_rethrow(err);
     logger.error('Authentication failed: ', err);
 
     return NextResponse.json({ error: 'Internal server error.' }, { status: 500 });
