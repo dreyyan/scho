@@ -76,7 +76,6 @@ export default function Inbox() {
         },
       });
     } catch (err: unknown) {
-      console.error('Failed to add inbox item: ', err);
       showErrorModal('Failed to add inbox item', err, () => handleAddInboxItem(data));
     } finally {
       isSubmittingRef.current = false;
@@ -111,7 +110,6 @@ export default function Inbox() {
         },
       });
     } catch (err: unknown) {
-      console.error('Failed to edit inbox item: ', err);
       showErrorModal('Failed to edit inbox item', err, () => handleEditInboxItem(id, data));
     } finally {
       isSubmittingRef.current = false;
@@ -146,7 +144,6 @@ export default function Inbox() {
         },
       });
     } catch (err: unknown) {
-      console.error('Failed to convert inbox item: ', err);
       showErrorModal('Failed to convert inbox item', err, () => handleConvertInboxItem(id, data));
     } finally {
       isSubmittingRef.current = false;
@@ -171,7 +168,6 @@ export default function Inbox() {
 
       closeModal();
     } catch (err: unknown) {
-      console.error('Failed to delete inbox item: ', err);
       showErrorModal('Failed to delete inbox item', err, () => handleDeleteInboxItem(id));
     } finally {
       isSubmittingRef.current = false;
