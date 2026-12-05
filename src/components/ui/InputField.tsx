@@ -1,7 +1,8 @@
 'use client';
 
-import { Eye, EyeOff } from 'lucide-react';
 import React, { useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
+
 interface InputFieldProps {
   id: string;
   name: string;

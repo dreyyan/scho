@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useId } from 'react';
 import { X, LoaderCircle } from 'lucide-react';
+
 import type { ModalProps } from '@/types/modal';
 
 export default function Modal({

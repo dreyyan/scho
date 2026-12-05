@@ -1,5 +1,5 @@
-import Button from './Button';
 import { LucideIcon } from 'lucide-react';
+import Button from '@/components/ui/Button';
 
 interface EmptyStateProps {
   title?: string;

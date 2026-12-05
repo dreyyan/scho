@@ -1,4 +1,3 @@
-import React from 'react';
 import { CircleCheck } from 'lucide-react';
 
 export default function Logo() {
