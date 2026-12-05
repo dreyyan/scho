@@ -48,7 +48,6 @@ export default function Settings() {
         },
       });
     } catch (err: unknown) {
-      console.error('Failed to update account information: ', err);
       showErrorModal('Failed to update account information', err, () =>
         handleUpdateAccountInformation(data),
       );
@@ -79,7 +78,6 @@ export default function Settings() {
         },
       });
     } catch (err: unknown) {
-      console.error('Failed to change password: ', err);
       showErrorModal('Failed to change password', err, () => handleChangePassword(data));
     } finally {
       isSubmittingChangePasswordRef.current = false;
