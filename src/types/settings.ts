@@ -1,5 +1,5 @@
-import { accountInformationSchema, changePasswordSchema } from '@/validations/settings';
 import { z } from 'zod';
+import { accountInformationSchema, changePasswordSchema } from '@/validations/settings';
 
 /**
  * Represents the account information form's input data.
