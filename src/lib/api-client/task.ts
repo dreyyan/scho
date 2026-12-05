@@ -1,4 +1,3 @@
-import { throwApiError } from '@/lib/utils/api';
 import type {
   GetTasksResponse,
   CreateTaskResponse,
@@ -8,7 +7,8 @@ import type {
   UpdateTaskResponse,
 } from '@/types/task';
 
-import { TASKS_API_URL } from '../constants/task';
+import { throwApiError } from '@/lib/utils/api';
+import { TASKS_API_URL } from '@/lib/constants/task';
 
 /**
  ** Sends a GET request to retrieve the user's tasks.

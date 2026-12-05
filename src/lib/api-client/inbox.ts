@@ -1,4 +1,3 @@
-import { throwApiError } from '@/lib/utils/api';
 import type {
   GetInboxItemsResponse,
   CreateInboxItemResponse,
@@ -9,7 +8,8 @@ import type {
 } from '@/types/inbox';
 import type { CreateTaskResponse, TaskFormData, TaskResponse } from '@/types/task';
 
-const INBOX_API_URL = `/api/inbox`;
+import { throwApiError } from '@/lib/utils/api';
+import { INBOX_API_URL } from '@/lib/constants/inbox';
 
 /**
  ** Sends a GET request to retrieve the user's inbox items.

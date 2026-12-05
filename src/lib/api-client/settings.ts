@@ -7,7 +7,7 @@ import type {
   UpdateAccountInformationResponse,
 } from '@/types/settings';
 
-import { SETTINGS_API_URL, PASSWORD_API_URL } from '../constants/settings';
+import { SETTINGS_API_URL, PASSWORD_API_URL } from '@/lib/constants/settings';
 
 /**
  ** Sends a GET request to retrieve the user's account information.
