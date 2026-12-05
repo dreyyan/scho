@@ -1,10 +1,12 @@
 import 'server-only';
 
+import { Prisma } from '@/generated/prisma/client';
+
+import { UPCOMING_TASKS_LIMIT } from '@/lib/constants/dashboard';
 import { prisma } from '@/lib/prisma';
 import { TASK_SELECT } from '@/lib/selects/task';
+
 import { TaskFormData, UpdateTaskFormData } from '@/types/task';
-import { Prisma } from '@/generated/prisma/client';
-import { UPCOMING_TASKS_LIMIT } from '@/lib/constants/dashboard';
 
 /**
  * Retrieve the user's tasks from the database.
