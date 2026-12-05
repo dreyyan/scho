@@ -121,6 +121,7 @@ export default function Register() {
               label='Email'
               type='email'
               placeholder='example@domain.com'
+              autoComplete='email'
               value={registerForm.email}
               onChange={handleChange}
               required
@@ -135,6 +136,8 @@ export default function Register() {
                 label='Password'
                 type='password'
                 placeholder='********'
+                aria-describedby='password-requirements'
+                autoComplete='new-password'
                 value={registerForm.password}
                 onChange={handleChange}
                 required
@@ -151,7 +154,7 @@ export default function Register() {
               label='Confirm Password'
               type='password'
               placeholder='********'
-              aria-describedby='password-requirements'
+              autoComplete='new-password'
               value={registerForm.confirmPassword}
               onChange={handleChange}
               required

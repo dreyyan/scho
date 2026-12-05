@@ -94,6 +94,7 @@ export default function Login() {
               label='Email'
               type='email'
               placeholder='example@domain.com'
+              autoComplete='email'
               value={loginForm.email}
               onChange={handleChange}
               required
@@ -106,6 +107,7 @@ export default function Login() {
               label='Password'
               type='password'
               placeholder='********'
+              autoComplete='current-password'
               value={loginForm.password}
               onChange={handleChange}
               required

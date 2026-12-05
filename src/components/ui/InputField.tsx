@@ -10,6 +10,7 @@ interface InputFieldProps {
   type: 'text' | 'email' | 'password' | 'date' | 'datetime-local';
   placeholder?: string;
   'aria-describedby'?: string;
+  autoComplete?: string;
   value: string;
   onChange: React.ChangeEventHandler<HTMLInputElement>;
   required: boolean;
@@ -24,6 +25,7 @@ export default function InputField({
   type,
   placeholder,
   'aria-describedby': describedBy,
+  autoComplete,
   value,
   onChange,
   required,
@@ -40,7 +42,9 @@ export default function InputField({
           <label htmlFor={id} className='font-semibold text-gray-700'>
             {label}
           </label>
-          <span className='text-red-700'>{required && '*'}</span>
+          <span aria-hidden='true' className='text-red-700'>
+            {required && '*'}
+          </span>
         </span>
       )}
 
@@ -51,9 +55,11 @@ export default function InputField({
           type={isPassword && showPassword ? 'text' : type}
           placeholder={placeholder}
           aria-describedby={describedBy}
+          aria-invalid={!!error}
           value={value}
           onChange={onChange}
           required={required}
+          autoComplete={autoComplete}
           className='
             px-3 md:px-3.5 py-2 lg:py-2.5 w-full rounded border border-gray-300
             text-xs lg:text-sm
@@ -84,7 +90,7 @@ export default function InputField({
         )}
       </div>
       {error && (
-        <p id={`${id}-error`} className='mt-1 text-xs text-red-600'>
+        <p id={`${id}-error`} role='alert' className='mt-1 text-xs text-red-600'>
           {error}
         </p>
       )}
