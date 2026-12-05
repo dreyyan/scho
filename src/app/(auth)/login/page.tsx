@@ -118,7 +118,7 @@ export default function Login() {
             <span className='flex flex-wrap justify-center items-center gap-x-1 text-sm text-gray-800'>
               Don&apos;t have an account yet?
               <Link href='/register' className='link'>
-                Create an Account
+                Create an account
               </Link>
             </span>
           </div>
