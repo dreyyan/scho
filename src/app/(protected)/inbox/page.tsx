@@ -5,6 +5,6 @@ export const metadata: Metadata = {
   title: 'Inbox',
 };
 
-export default function DashboardPage() {
+export default function InboxPage() {
   return <InboxView />;
 }

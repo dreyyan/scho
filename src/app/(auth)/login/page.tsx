@@ -5,6 +5,6 @@ export const metadata: Metadata = {
   title: 'Login',
 };
 
-export default function DashboardPage() {
+export default function LoginPage() {
   return <LoginView />;
 }
