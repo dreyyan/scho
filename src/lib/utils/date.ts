@@ -64,6 +64,49 @@ function formatDeadline(deadline: string | null | undefined): string {
 }
 
 /**
+ * Formats a creation date into a user-friendly date or relative time.
+ *
+ * @param createdAt - The creation date in string format.
+ * @returns The user-appropriate formatted date.
+ */
+function formatCreatedAt(createdAt: string | null | undefined): string {
+  if (!createdAt) return 'No date.';
+
+  const date = new Date(createdAt);
+
+  if (Number.isNaN(date.getTime())) {
+    return 'Invalid date.';
+  }
+
+  const timeAgo = Date.now() - date.getTime();
+
+  // If created 3 days and below, display in phrase format.
+  if (timeAgo < MINUTE) return 'Just now';
+  if (timeAgo < HOUR) {
+    const minAgo = Math.floor(timeAgo / MINUTE);
+    return `${minAgo} min${minAgo === 1 ? '' : 's'} ago`;
+  }
+  if (timeAgo < DAY) {
+    const hoursAgo = Math.floor(timeAgo / HOUR);
+    return `${hoursAgo} hour${hoursAgo === 1 ? '' : 's'} ago`;
+  }
+  if (timeAgo <= DAY * 3) {
+    const daysAgo = Math.floor(timeAgo / DAY);
+    return `${daysAgo} day${daysAgo === 1 ? '' : 's'} ago`;
+  }
+
+  // Else, display in full date and time format.
+  return date.toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  });
+}
+
+/**
  * Convert deadline to local DateTime.
  *
  * @param deadline - The deadline in string format.
@@ -77,4 +120,4 @@ const toDateTimeLocal = (deadline: string): string => {
   return localDate.toISOString().slice(0, 16);
 };
 
-export { formatDeadline, toDateTimeLocal };
+export { formatDeadline, formatCreatedAt, toDateTimeLocal };
