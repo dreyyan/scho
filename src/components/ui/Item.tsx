@@ -1,5 +1,5 @@
 import { File, Link, X, Check, SquarePen, ArrowRightLeft } from 'lucide-react';
-import { formatDeadline } from '@/lib/utils/date';
+import { formatCreatedAt, formatDeadline } from '@/lib/utils/date';
 import { ItemProps } from '@/types/item';
 
 export default function Item(props: ItemProps) {
@@ -81,7 +81,7 @@ export default function Item(props: ItemProps) {
             <span className='font-semibold'>{props.category}&nbsp;·&nbsp;</span>
             <span>
               {props.category === 'Link' || props.category === 'Note'
-                ? props.createdAt
+                ? formatCreatedAt(props.createdAt)
                 : formatDeadline(props.deadline)}
             </span>
           </span>
