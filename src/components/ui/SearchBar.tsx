@@ -21,7 +21,7 @@ export default function SearchBar({
         focus-within:ring focus-within:ring-green-500
         '
     >
-      <Search size={16} className='' />
+      <Search className='icon-small' />
       <input
         type='search'
         value={value}
@@ -30,7 +30,7 @@ export default function SearchBar({
         aria-label={placeholder}
         className='
           w-full min-w-0
-          text-xs
+          text-base sm:text-sm
           outline-none
         '
       ></input>

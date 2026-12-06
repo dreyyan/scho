@@ -41,7 +41,7 @@ export default function InputField({
   return (
     <div className='flex flex-col'>
       {label && (
-        <span className={hideLabel ? 'sr-only' : 'mb-0.5 sm:mb-1 space-x-0.5 text-xs sm:text-sm'}>
+        <span className={hideLabel ? 'sr-only' : 'mb-0.5 sm:mb-1 space-x-0.5 text-sm sm:text-xs'}>
           <label htmlFor={id} className='font-semibold text-gray-700'>
             {label}
           </label>
@@ -65,7 +65,7 @@ export default function InputField({
           autoComplete={autoComplete}
           className='
             px-3 md:px-3.5 py-2 lg:py-2.5 w-full rounded border border-gray-300
-            text-xs lg:text-sm
+            text-base sm:text-sm
             placeholder-gray-300
             transition-colors duration-300
             outline-none
