@@ -3,7 +3,7 @@ import { MINUTE, HOUR, DAY } from '../constants/date';
 /**
  * Formats a deadline into a user-friendly date or relative time.
  *
- * @param deadline The deadline in string format.
+ * @param deadline - The deadline in string format.
  * @returns The user-appropriate formatted deadline.
  */
 function formatDeadline(deadline: string | null | undefined): string {
@@ -66,7 +66,7 @@ function formatDeadline(deadline: string | null | undefined): string {
 /**
  * Convert deadline to local DateTime.
  *
- * @param deadline The deadline in string format.
+ * @param deadline - The deadline in string format.
  * @returns The deadline in local DateTime.
  */
 const toDateTimeLocal = (deadline: string): string => {
