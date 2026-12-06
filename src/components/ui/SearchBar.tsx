@@ -30,7 +30,7 @@ export default function SearchBar({
         aria-label={placeholder}
         className='
           w-full min-w-0
-          text-xs
+          text-base sm:text-sm
           outline-none
         '
       ></input>
