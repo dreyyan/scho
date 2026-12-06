@@ -21,7 +21,7 @@ export default function SearchBar({
         focus-within:ring focus-within:ring-green-500
         '
     >
-      <Search size={16} className='' />
+      <Search className='icon-small' />
       <input
         type='search'
         value={value}
